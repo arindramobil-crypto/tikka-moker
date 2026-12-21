@@ -1,0 +1,119 @@
+<?php
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Member\MemberDashboardController;
+use App\Http\Controllers\Member\MemberResourceController;
+use App\Http\Controllers\Panel\Admin\ActivityLogController;
+use App\Http\Controllers\Panel\Admin\ManageUsersController;
+use App\Http\Controllers\Panel\Admin\SettingController;
+use App\Http\Controllers\Panel\PanelDashboardController;
+use App\Http\Controllers\Panel\PanelPostController;
+use App\Http\Controllers\Panel\ResourceModerationController;
+use App\Http\Controllers\Panel\UserVerificationController;
+use App\Http\Controllers\PublicController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Area Publik
+|--------------------------------------------------------------------------
+*/
+Route::get('/', [PublicController::class, 'home'])->name('home');
+Route::get('/berita', [PublicController::class, 'news'])->name('berita.index');
+Route::get('/berita/{slug}', [PublicController::class, 'showNews'])->name('berita.show');
+Route::get('/pengumuman', [PublicController::class, 'announcements'])->name('pengumuman.index');
+Route::get('/bank-modul', [PublicController::class, 'resources'])->name('bank-modul.index');
+
+/*
+|--------------------------------------------------------------------------
+| Autentikasi
+|--------------------------------------------------------------------------
+*/
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+});
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+/*
+|--------------------------------------------------------------------------
+| Area Anggota (super_admin, pengurus, anggota)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'role:super_admin,pengurus,anggota'])->group(function () {
+    Route::get('/dashboard', [MemberDashboardController::class, 'index'])->name('dashboard');
+
+    Route::prefix('modul-saya')->name('modul-saya.')->group(function () {
+        Route::get('/', [MemberResourceController::class, 'index'])->name('index');
+        Route::get('/create', [MemberResourceController::class, 'create'])->name('create');
+        Route::post('/', [MemberResourceController::class, 'store'])->name('store');
+        Route::get('/{resource}/edit', [MemberResourceController::class, 'edit'])->name('edit');
+        Route::put('/{resource}', [MemberResourceController::class, 'update'])->name('update');
+        Route::delete('/{resource}', [MemberResourceController::class, 'destroy'])->name('destroy');
+    });
+});
+
+/*
+|--------------------------------------------------------------------------
+| Area Pengurus Inti (super_admin, pengurus)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'role:super_admin,pengurus'])
+    ->prefix('panel')
+    ->name('panel.')
+    ->group(function () {
+        Route::get('/', [PanelDashboardController::class, 'index'])->name('index');
+
+        // Verifikasi user
+        Route::get('/verifikasi-user', [UserVerificationController::class, 'index'])->name('verifikasi-user.index');
+        Route::patch('/verifikasi-user/{user}', [UserVerificationController::class, 'update'])->name('verifikasi-user.update');
+
+        // CRUD berita
+        Route::prefix('berita')->name('berita.')->group(function () {
+            Route::get('/', [PanelPostController::class, 'index'])->name('index');
+            Route::get('/create', [PanelPostController::class, 'create'])->name('create');
+            Route::post('/', [PanelPostController::class, 'store'])->name('store');
+            Route::get('/{post}/edit', [PanelPostController::class, 'edit'])->name('edit');
+            Route::put('/{post}', [PanelPostController::class, 'update'])->name('update');
+            Route::delete('/{post}', [PanelPostController::class, 'destroy'])->name('destroy');
+        });
+
+        // CRUD pengumuman
+        Route::prefix('pengumuman')->name('pengumuman.')->group(function () {
+            Route::get('/', [PanelPostController::class, 'index'])->name('index');
+            Route::get('/create', [PanelPostController::class, 'create'])->name('create');
+            Route::post('/', [PanelPostController::class, 'store'])->name('store');
+            Route::get('/{post}/edit', [PanelPostController::class, 'edit'])->name('edit');
+            Route::put('/{post}', [PanelPostController::class, 'update'])->name('update');
+            Route::delete('/{post}', [PanelPostController::class, 'destroy'])->name('destroy');
+        });
+
+        // Moderasi modul
+        Route::get('/moderasi-modul', [ResourceModerationController::class, 'index'])->name('moderasi-modul.index');
+        Route::patch('/moderasi-modul/{resource}', [ResourceModerationController::class, 'update'])->name('moderasi-modul.update');
+        Route::delete('/moderasi-modul/{resource}', [ResourceModerationController::class, 'destroy'])->name('moderasi-modul.destroy');
+
+        /*
+        |--------------------------------------------------------------------------
+        | Area Khusus Super Admin (super_admin)
+        |--------------------------------------------------------------------------
+        */
+        Route::middleware('role:super_admin')
+            ->prefix('admin')
+            ->name('admin.')
+            ->group(function () {
+                Route::get('/kelola-pengurus', [ManageUsersController::class, 'index'])->name('kelola-pengurus');
+                Route::patch('/kelola-pengurus/{user}/role', [ManageUsersController::class, 'updateRole'])->name('kelola-pengurus.role');
+                Route::delete('/kelola-pengurus/{user}', [ManageUsersController::class, 'destroy'])->name('kelola-pengurus.destroy');
+
+                Route::get('/pengaturan', [SettingController::class, 'index'])->name('pengaturan');
+                Route::put('/pengaturan', [SettingController::class, 'update'])->name('pengaturan.update');
+
+                Route::get('/log-aktivitas', [ActivityLogController::class, 'index'])->name('log-aktivitas');
+            });
+    });

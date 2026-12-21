@@ -1,0 +1,267 @@
+@extends('layouts.app')
+
+@section('title', 'Beranda')
+@section('og_title', 'MGMP Informatika & KKA SMK Kabupaten Mojokerto')
+@section('og_description', 'Portal resmi kolaborasi, berita kegiatan, pengumuman, dan Bank Modul Ajar Guru Informatika & KKA SMK se-Kabupaten Mojokerto.')
+
+@section('content')
+    {{-- Hero Section --}}
+    <section class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">
+        <div class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-cyan-500/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-teal-500/15 blur-3xl"></div>
+
+        <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8 lg:py-26">
+            <div class="max-w-3xl">
+                <span class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-cyan-300">
+                    <span class="h-2 w-2 rounded-full bg-teal-400"></span>
+                    Portal Resmi SMK Kabupaten Mojokerto
+                </span>
+
+                <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+                    Kolaborasi Guru <span class="text-cyan-300">Informatika &amp; KKA</span> untuk Pembelajaran Masa Depan
+                </h1>
+
+                <p class="mt-5 max-w-2xl text-base leading-relaxed text-blue-100/85 sm:text-lg">
+                    Wadah resmi berbagi perangkat ajar, modul koding &amp; kecerdasan artifisial (KKA), kisi-kisi asesmen, serta informasi kegiatan bagi seluruh guru Informatika SMK di Kabupaten Mojokerto.
+                </p>
+
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <a
+                        href="{{ route('bank-modul.index') }}"
+                        class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-400 to-cyan-500 px-6 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:from-teal-300 hover:to-cyan-400"
+                    >
+                        Jelajahi Bank Modul
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </a>
+                    <a
+                        href="{{ route('register') }}"
+                        class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur transition hover:border-cyan-300/60 hover:bg-white/15"
+                    >
+                        Gabung Anggota
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Counter Statistik Singkat (di-cache 10 menit) --}}
+    <section class="relative z-10 mx-auto -mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-md shadow-slate-900/5">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-900">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-2xl font-extrabold text-slate-900 sm:text-3xl">{{ number_format($stats['active_teachers']) }}</p>
+                    <p class="text-xs font-medium text-slate-500 sm:text-sm">Guru Aktif</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-md shadow-slate-900/5">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
+                        <path d="M18 14h-8"></path>
+                        <path d="M15 18h-5"></path>
+                        <path d="M10 6h8v4h-8V6Z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-2xl font-extrabold text-slate-900 sm:text-3xl">{{ number_format($stats['total_posts']) }}</p>
+                    <p class="text-xs font-medium text-slate-500 sm:text-sm">Berita &amp; Pengumuman</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-md shadow-slate-900/5">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-2xl font-extrabold text-slate-900 sm:text-3xl">{{ number_format($stats['total_resources']) }}</p>
+                    <p class="text-xs font-medium text-slate-500 sm:text-sm">Total Modul Ajar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Highlight Bank Modul --}}
+    <section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+                <p class="text-xs font-bold tracking-widest text-teal-700 uppercase">Bank Modul Terkurasi</p>
+                <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                    Kategori Perangkat Ajar
+                </h2>
+            </div>
+            <a href="{{ route('bank-modul.index') }}" class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-blue-900 transition hover:text-teal-700">
+                Lihat Semua Modul
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                </svg>
+            </a>
+        </div>
+
+        <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            @foreach ($categories as $key => $cat)
+                <a
+                    href="{{ route('bank-modul.index', ['kategori' => $key]) }}"
+                    class="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-lg hover:shadow-slate-900/5"
+                >
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-900 to-teal-600 text-white shadow-sm">
+                                @if ($key === 'informatika')
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
+                                @elseif ($key === 'kka')
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                @elseif ($key === 'kisi_kisi')
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                                @else
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><path d="M12 18v-6"></path><path d="m9 15 3-3 3 3"></path></svg>
+                                @endif
+                            </span>
+                            <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 group-hover:bg-teal-50 group-hover:text-teal-700">
+                                {{ $categoryCounts[$key] ?? 0 }} modul
+                            </span>
+                        </div>
+                        <h3 class="mt-4 text-lg font-bold text-slate-900 group-hover:text-blue-900">
+                            {{ $cat['label'] }}
+                        </h3>
+                        <p class="mt-1 text-xs font-semibold text-teal-700">{{ $cat['short'] }}</p>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-500">
+                            {{ $cat['description'] }}
+                        </p>
+                    </div>
+                </a>
+            @endforeach
+        </div>
+    </section>
+
+    {{-- Pengumuman Terbaru & Berita Terkini --}}
+    <section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-3">
+            {{-- Kolom Berita Terkini (2/3) --}}
+            <div class="lg:col-span-2">
+                <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                    <div>
+                        <p class="text-xs font-bold tracking-widest text-teal-700 uppercase">Publikasi Kegiatan</p>
+                        <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">Berita Terkini</h2>
+                    </div>
+                    <a href="{{ route('berita.index') }}" class="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-blue-900 hover:text-teal-700">
+                        Semua Berita
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </a>
+                </div>
+
+                @if ($latestNews->isEmpty())
+                    <div class="mt-6">
+                        <x-empty-state
+                            title="Belum Ada Berita"
+                            description="Berita kegiatan terbaru dari MGMP Informatika & KKA SMK Kabupaten Mojokerto akan segera hadir di sini."
+                        />
+                    </div>
+                @else
+                    <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        @foreach ($latestNews as $news)
+                            <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/5">
+                                <a href="{{ route('berita.show', $news->slug) }}" class="relative block aspect-[16/9] overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-teal-700">
+                                    @if ($news->thumbnail)
+                                        <img
+                                            src="{{ asset('storage/' . $news->thumbnail) }}"
+                                            alt="{{ $news->title }}"
+                                            loading="lazy"
+                                            class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                                        >
+                                    @else
+                                        <div class="flex h-full w-full items-center justify-center p-6 text-center">
+                                            <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-cyan-200 backdrop-blur">
+                                                Berita MGMP
+                                            </span>
+                                        </div>
+                                    @endif
+                                </a>
+                                <div class="flex flex-1 flex-col p-5">
+                                    <div class="flex items-center gap-2 text-xs text-slate-500">
+                                        <time datetime="{{ $news->created_at->toDateString() }}">
+                                            {{ $news->created_at->translatedFormat('d M Y') }}
+                                        </time>
+                                        <span>&bull;</span>
+                                        <span class="truncate">{{ $news->user->name ?? 'Pengurus MGMP' }}</span>
+                                    </div>
+                                    <h3 class="mt-2 line-clamp-2 text-base font-bold leading-snug text-slate-900 group-hover:text-blue-900">
+                                        <a href="{{ route('berita.show', $news->slug) }}">
+                                            {{ $news->title }}
+                                        </a>
+                                    </h3>
+                                    <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
+                                        {{ \Illuminate\Support\Str::limit(strip_tags($news->content), 120) }}
+                                    </p>
+                                    <a href="{{ route('berita.show', $news->slug) }}" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-teal-700 hover:text-teal-800">
+                                        Baca selengkapnya &rarr;
+                                    </a>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
+            {{-- Kolom Pengumuman Terbaru (1/3) --}}
+            <div>
+                <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end lg:flex-row">
+                    <div>
+                        <p class="text-xs font-bold tracking-widest text-teal-700 uppercase">Informasi Resmi</p>
+                        <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">Pengumuman</h2>
+                    </div>
+                    <a href="{{ route('pengumuman.index') }}" class="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-blue-900 hover:text-teal-700">
+                        Semua
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </a>
+                </div>
+
+                @if ($latestAnnouncements->isEmpty())
+                    <div class="mt-6">
+                        <x-empty-state
+                            title="Belum Ada Pengumuman"
+                            description="Belum ada pengumuman resmi yang dipublikasikan saat ini."
+                        />
+                    </div>
+                @else
+                    <div class="mt-6 space-y-3.5">
+                        @foreach ($latestAnnouncements as $announcement)
+                            <article class="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-md hover:shadow-slate-900/5">
+                                <div class="flex items-center gap-2">
+                                    <span class="rounded-md bg-teal-50 px-2 py-0.5 text-[11px] font-bold text-teal-700 uppercase">
+                                        Pengumuman
+                                    </span>
+                                    <time datetime="{{ $announcement->created_at->toDateString() }}" class="text-xs text-slate-500">
+                                        {{ $announcement->created_at->translatedFormat('d M Y') }}
+                                    </time>
+                                </div>
+                                <h3 class="mt-2.5 text-sm font-bold leading-snug text-slate-900 hover:text-blue-900">
+                                    <a href="{{ route('berita.show', $announcement->slug) }}">
+                                        {{ $announcement->title }}
+                                    </a>
+                                </h3>
+                                <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                                    {{ \Illuminate\Support\Str::limit(strip_tags($announcement->content), 100) }}
+                                </p>
+                            </article>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </div>
+    </section>
+@endsection

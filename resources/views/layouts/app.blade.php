@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>@yield('title', 'Beranda') — MGMP Informatika &amp; KKA SMK Kab. Mojokerto</title>
+    <meta name="description" content="@yield('meta_description', 'Portal resmi MGMP Informatika & KKA SMK Kabupaten Mojokerto. Wadah kolaborasi, informasi, berita kegiatan, dan bank modul ajar guru SMK.')">
+
+    {{-- Open Graph / WhatsApp Link Preview --}}
+    <meta property="og:site_name" content="MGMP Informatika &amp; KKA SMK Kab. Mojokerto">
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:title" content="@yield('og_title', 'MGMP Informatika & KKA SMK Kabupaten Mojokerto')">
+    <meta property="og:description" content="@yield('og_description', 'Wadah kolaborasi, inovasi, informasi resmi, dan bank modul ajar Guru Informatika & KKA SMK Kabupaten Mojokerto.')">
+    <meta property="og:image" content="@yield('og_image', asset('favicon.ico'))">
+    <meta property="og:url" content="@yield('og_url', url()->current())">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('og_title', 'MGMP Informatika & KKA SMK Kabupaten Mojokerto')">
+    <meta name="twitter:description" content="@yield('og_description', 'Wadah kolaborasi, inovasi, informasi resmi, dan bank modul ajar Guru Informatika & KKA SMK Kabupaten Mojokerto.')">
+
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet">
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
+    {{-- Navbar Responsif dengan Alpine.js --}}
+    <header
+        x-data="{ mobileOpen: false }"
+        class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md"
+    >
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between gap-4 sm:h-18">
+                {{-- Brand --}}
+                <a href="{{ route('home') }}" class="flex min-h-[44px] items-center gap-3 focus:outline-none">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 via-blue-900 to-teal-600 shadow-sm">
+                        <svg class="h-5 w-5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                            <path d="M8 20h8"></path>
+                            <path d="M12 16v4"></path>
+                            <path d="M9.5 9.5 8 11l1.5 1.5"></path>
+                            <path d="m14.5 9.5 1.5 1.5-1.5 1.5"></path>
+                            <path d="m12.5 8.5-1 5"></path>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">
+                            MGMP Informatika &amp; KKA
+                        </span>
+                        <span class="block text-[11px] font-medium text-teal-700 sm:text-xs">
+                            SMK Kabupaten Mojokerto
+                        </span>
+                    </div>
+                </a>
+
+                {{-- Menu Desktop --}}
+                <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi Utama">
+                    <a
+                        href="{{ route('home') }}"
+                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('home') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                    >
+                        Beranda
+                    </a>
+                    <a
+                        href="{{ route('berita.index') }}"
+                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('berita.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                    >
+                        Berita
+                    </a>
+                    <a
+                        href="{{ route('pengumuman.index') }}"
+                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('pengumuman.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                    >
+                        Pengumuman
+                    </a>
+                    <a
+                        href="{{ route('bank-modul.index') }}"
+                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('bank-modul.*') ? 'bg-teal-50 text-teal-800' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                    >
+                        Bank Modul
+                    </a>
+                </nav>
+
+                {{-- Tombol Auth Desktop --}}
+                <div class="hidden items-center gap-2.5 lg:flex">
+                    @auth
+                        @php
+                            $panelRoute = in_array(auth()->user()->role, ['super_admin', 'pengurus'], true)
+                                ? route('panel.index')
+                                : route('dashboard');
+                            $panelLabel = in_array(auth()->user()->role, ['super_admin', 'pengurus'], true)
+                                ? 'Panel Pengurus'
+                                : 'Dashboard';
+                        @endphp
+                        <a
+                            href="{{ $panelRoute }}"
+                            class="inline-flex min-h-[44px] items-center rounded-xl bg-blue-900 px-4 text-sm font-semibold text-white transition hover:bg-blue-800"
+                        >
+                            {{ $panelLabel }}
+                        </a>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button
+                                type="submit"
+                                class="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700"
+                            >
+                                Keluar
+                            </button>
+                        </form>
+                    @else
+                        <a
+                            href="{{ route('login') }}"
+                            class="inline-flex min-h-[44px] items-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-900"
+                        >
+                            Masuk
+                        </a>
+                        <a
+                            href="{{ route('register') }}"
+                            class="inline-flex min-h-[44px] items-center rounded-xl bg-gradient-to-r from-blue-900 to-teal-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:from-blue-800 hover:to-teal-500"
+                        >
+                            Daftar
+                        </a>
+                    @endauth
+                </div>
+
+                {{-- Tombol Hamburger Mobile (tap target >= 44px) --}}
+                <button
+                    type="button"
+                    @click="mobileOpen = !mobileOpen"
+                    :aria-expanded="mobileOpen.toString()"
+                    aria-label="Toggle menu navigasi"
+                    class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-100 focus:ring-2 focus:ring-teal-500 focus:outline-none lg:hidden"
+                >
+                    <svg x-show="!mobileOpen" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                    <svg x-show="mobileOpen" x-cloak class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        {{-- Drawer Menu Mobile --}}
+        <div
+            x-show="mobileOpen"
+            x-cloak
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-2"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-2"
+            @click.outside="mobileOpen = false"
+            class="border-t border-slate-200 bg-white lg:hidden"
+        >
+            <nav class="space-y-1 px-4 pt-3 pb-4" aria-label="Navigasi Mobile">
+                <a
+                    href="{{ route('home') }}"
+                    class="flex min-h-[44px] items-center rounded-xl px-4 text-sm font-semibold {{ request()->routeIs('home') ? 'bg-blue-50 text-blue-900' : 'text-slate-700 hover:bg-slate-100' }}"
+                >
+                    Beranda
+                </a>
+                <a
+                    href="{{ route('berita.index') }}"
+                    class="flex min-h-[44px] items-center rounded-xl px-4 text-sm font-semibold {{ request()->routeIs('berita.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-700 hover:bg-slate-100' }}"
+                >
+                    Berita
+                </a>
+                <a
+                    href="{{ route('pengumuman.index') }}"
+                    class="flex min-h-[44px] items-center rounded-xl px-4 text-sm font-semibold {{ request()->routeIs('pengumuman.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-700 hover:bg-slate-100' }}"
+                >
+                    Pengumuman
+                </a>
+                <a
+                    href="{{ route('bank-modul.index') }}"
+                    class="flex min-h-[44px] items-center rounded-xl px-4 text-sm font-semibold {{ request()->routeIs('bank-modul.*') ? 'bg-teal-50 text-teal-800' : 'text-slate-700 hover:bg-slate-100' }}"
+                >
+                    Bank Modul
+                </a>
+
+                <div class="mt-3 grid grid-cols-1 gap-2.5 border-t border-slate-100 pt-3 sm:grid-cols-2">
+                    @auth
+                        <a
+                            href="{{ in_array(auth()->user()->role, ['super_admin', 'pengurus'], true) ? route('panel.index') : route('dashboard') }}"
+                            class="flex min-h-[44px] items-center justify-center rounded-xl bg-blue-900 px-4 text-sm font-semibold text-white"
+                        >
+                            {{ in_array(auth()->user()->role, ['super_admin', 'pengurus'], true) ? 'Panel Pengurus' : 'Dashboard' }}
+                        </a>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button
+                                type="submit"
+                                class="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700"
+                            >
+                                Keluar
+                            </button>
+                        </form>
+                    @else
+                        <a
+                            href="{{ route('login') }}"
+                            class="flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                        >
+                            Masuk
+                        </a>
+                        <a
+                            href="{{ route('register') }}"
+                            class="flex min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-blue-900 to-teal-600 px-4 text-sm font-semibold text-white shadow-sm"
+                        >
+                            Daftar Anggota
+                        </a>
+                    @endauth
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    {{-- Konten Utama --}}
+    <main class="flex-1">
+        @yield('content')
+    </main>
+
+    {{-- Footer Profesional --}}
+    <footer class="mt-16 border-t border-slate-800 bg-slate-950 text-slate-300">
+        <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-cyan-500">
+                            <svg class="h-5 w-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                                <path d="M8 20h8"></path>
+                                <path d="M12 16v4"></path>
+                                <path d="M9.5 9.5 8 11l1.5 1.5"></path>
+                                <path d="m14.5 9.5 1.5 1.5-1.5 1.5"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-white">MGMP Informatika &amp; KKA</p>
+                            <p class="text-xs text-cyan-300">SMK Kabupaten Mojokerto</p>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-sm leading-relaxed text-slate-400">
+                        Wadah kolaborasi, pengembangan kompetensi, dan berbagi perangkat ajar Guru Informatika serta Koding dan Kecerdasan Artifisial (KKA) SMK se-Kabupaten Mojokerto.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Tautan Cepat</h3>
+                    <ul class="mt-4 space-y-2.5 text-sm">
+                        <li><a href="{{ route('home') }}" class="text-slate-400 transition hover:text-cyan-300">Beranda</a></li>
+                        <li><a href="{{ route('berita.index') }}" class="text-slate-400 transition hover:text-cyan-300">Berita Kegiatan</a></li>
+                        <li><a href="{{ route('pengumuman.index') }}" class="text-slate-400 transition hover:text-cyan-300">Pengumuman Resmi</a></li>
+                        <li><a href="{{ route('bank-modul.index') }}" class="text-slate-400 transition hover:text-cyan-300">Bank Modul Ajar</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Keanggotaan</h3>
+                    <ul class="mt-4 space-y-2.5 text-sm">
+                        <li><a href="{{ route('register') }}" class="text-slate-400 transition hover:text-cyan-300">Daftar Guru Baru</a></li>
+                        <li><a href="{{ route('login') }}" class="text-slate-400 transition hover:text-cyan-300">Masuk ke Portal</a></li>
+                        <li><a href="{{ route('bank-modul.index', ['kategori' => 'kka']) }}" class="text-slate-400 transition hover:text-cyan-300">Modul KKA (Koding &amp; AI)</a></li>
+                        <li><a href="{{ route('bank-modul.index', ['kategori' => 'informatika']) }}" class="text-slate-400 transition hover:text-cyan-300">Modul Informatika</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row">
+                <p>&copy; {{ date('Y') }} MGMP Informatika &amp; KKA SMK Kabupaten Mojokerto. Hak cipta dilindungi.</p>
+                <p>Dibangun ringan dengan Laravel, Blade, Tailwind CSS &amp; Alpine.js.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
