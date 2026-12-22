@@ -243,7 +243,7 @@
     </main>
 
     {{-- Footer Profesional --}}
-    <footer class="mt-16 border-t border-slate-800 bg-slate-950 text-slate-300">
+    <footer class="mobile-safe-pb mt-16 border-t border-slate-800 bg-slate-950 text-slate-300 lg:pb-0">
         <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
                 <div class="md:col-span-1">
@@ -315,5 +315,7 @@
             </div>
         </div>
     </footer>
+
+    <x-bottom-nav-public />
 </body>
 </html>

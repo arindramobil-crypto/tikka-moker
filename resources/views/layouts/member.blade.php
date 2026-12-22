@@ -139,10 +139,49 @@
                 </div>
             </header>
 
-            <main class="flex-1 p-4 sm:p-6 lg:p-8">
+            <main class="mobile-safe-pb flex-1 p-4 sm:p-6 lg:p-8">
                 @yield('content')
             </main>
         </div>
+
+        {{-- Bottom Navigation Bar Mobile (Ruang Anggota) --}}
+        <nav
+            aria-label="Navigasi Cepat Anggota Mobile"
+            class="bottom-nav-bar no-print fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/90 bg-white/95 shadow-[0_-6px_24px_rgba(15,23,42,0.08)] backdrop-blur-lg lg:hidden"
+        >
+            <div class="mx-auto grid h-16 max-w-lg grid-cols-5 items-center px-1">
+                <a href="{{ route('dashboard') }}" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold transition active:scale-95 {{ request()->routeIs('dashboard') ? 'text-blue-900' : 'text-slate-500' }}">
+                    <span class="flex h-7 w-10 items-center justify-center rounded-full {{ request()->routeIs('dashboard') ? 'bg-blue-100 text-blue-900' : '' }}">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+                    </span>
+                    <span>Beranda</span>
+                </a>
+                <a href="{{ route('modul-saya.index') }}" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold transition active:scale-95 {{ request()->routeIs('modul-saya.*') ? 'text-blue-900' : 'text-slate-500' }}">
+                    <span class="flex h-7 w-10 items-center justify-center rounded-full {{ request()->routeIs('modul-saya.*') ? 'bg-blue-100 text-blue-900' : '' }}">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                    </span>
+                    <span>Modul</span>
+                </a>
+                <a href="{{ route('kartu-anggota.index') }}" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold transition active:scale-95 {{ request()->routeIs('kartu-anggota.*') ? 'text-teal-700' : 'text-slate-600' }}">
+                    <span class="-mt-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-900 to-teal-500 text-white shadow-lg shadow-teal-600/30 ring-4 ring-white">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                    </span>
+                    <span>Kartu</span>
+                </a>
+                <a href="{{ route('sertifikat.index') }}" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold transition active:scale-95 {{ request()->routeIs('sertifikat.*') ? 'text-blue-900' : 'text-slate-500' }}">
+                    <span class="flex h-7 w-10 items-center justify-center rounded-full {{ request()->routeIs('sertifikat.*') ? 'bg-blue-100 text-blue-900' : '' }}">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
+                    </span>
+                    <span>Sertifikat</span>
+                </a>
+                <a href="{{ route('profil.edit') }}" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold transition active:scale-95 {{ request()->routeIs('profil.*') ? 'text-blue-900' : 'text-slate-500' }}">
+                    <span class="flex h-7 w-10 items-center justify-center rounded-full {{ request()->routeIs('profil.*') ? 'bg-blue-100 text-blue-900' : '' }}">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </span>
+                    <span>Profil</span>
+                </a>
+            </div>
+        </nav>
     </div>
 </body>
 </html>

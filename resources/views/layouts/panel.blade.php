@@ -242,10 +242,49 @@
                 </div>
             </header>
 
-            <main class="flex-1 p-4 sm:p-6 lg:p-8">
+            <main class="mobile-safe-pb flex-1 p-4 sm:p-6 lg:p-8">
                 @yield('content')
             </main>
         </div>
+
+        {{-- Bottom Navigation Bar Mobile (Panel Pengurus) --}}
+        <nav
+            aria-label="Navigasi Cepat Panel Mobile"
+            class="bottom-nav-bar no-print fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/90 bg-white/95 shadow-[0_-6px_24px_rgba(15,23,42,0.08)] backdrop-blur-lg lg:hidden"
+        >
+            <div class="mx-auto grid h-16 max-w-lg grid-cols-5 items-center px-1">
+                <a href="{{ route('panel.index') }}" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold transition active:scale-95 {{ request()->routeIs('panel.index') ? 'text-blue-900' : 'text-slate-500' }}">
+                    <span class="flex h-7 w-10 items-center justify-center rounded-full {{ request()->routeIs('panel.index') ? 'bg-blue-100 text-blue-900' : '' }}">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+                    </span>
+                    <span>Analitik</span>
+                </a>
+                <a href="{{ route('panel.verifikasi-user.index') }}" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold transition active:scale-95 {{ request()->routeIs('panel.verifikasi-user.*') ? 'text-blue-900' : 'text-slate-500' }}">
+                    <span class="flex h-7 w-10 items-center justify-center rounded-full {{ request()->routeIs('panel.verifikasi-user.*') ? 'bg-blue-100 text-blue-900' : '' }}">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+                    </span>
+                    <span>User</span>
+                </a>
+                <a href="{{ route('panel.moderasi-modul.index') }}" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-bold transition active:scale-95 {{ request()->routeIs('panel.moderasi-modul.*') ? 'text-teal-700' : 'text-slate-600' }}">
+                    <span class="-mt-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-900 to-teal-500 text-white shadow-lg shadow-teal-600/30 ring-4 ring-white">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
+                    </span>
+                    <span>Modul</span>
+                </a>
+                <a href="{{ route('panel.agenda.index') }}" class="flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold transition active:scale-95 {{ request()->routeIs('panel.agenda.*') ? 'text-blue-900' : 'text-slate-500' }}">
+                    <span class="flex h-7 w-10 items-center justify-center rounded-full {{ request()->routeIs('panel.agenda.*') ? 'bg-blue-100 text-blue-900' : '' }}">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    </span>
+                    <span>Agenda</span>
+                </a>
+                <button type="button" @click="sidebarOpen = true" class="flex cursor-pointer flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold text-slate-500 transition active:scale-95">
+                    <span class="flex h-7 w-10 items-center justify-center rounded-full">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+                    </span>
+                    <span>Menu</span>
+                </button>
+            </div>
+        </nav>
     </div>
 </body>
 </html>
