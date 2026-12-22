@@ -20,16 +20,20 @@
             {{-- Header Brand --}}
             <div class="mb-7 text-center">
                 <a href="{{ route('home') }}" class="inline-flex flex-col items-center gap-3 focus:outline-none">
-                    <div class="flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-400 to-cyan-500 shadow-lg shadow-cyan-500/20 ring-1 ring-white/20">
-                        <svg class="h-7 w-7 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="4" width="18" height="12" rx="2"></rect>
-                            <path d="M8 20h8"></path>
-                            <path d="M12 16v4"></path>
-                            <path d="M9.5 9.5 8 11l1.5 1.5"></path>
-                            <path d="m14.5 9.5 1.5 1.5-1.5 1.5"></path>
-                            <path d="m12.5 8.5-1 5"></path>
-                        </svg>
-                    </div>
+                    @if (!empty($siteSettings['site_logo']))
+                        <img src="{{ asset('storage/' . $siteSettings['site_logo']) }}" alt="Logo" class="h-14 w-14 rounded-2xl bg-white object-contain p-1 shadow-lg shadow-cyan-500/20 ring-1 ring-white/20">
+                    @else
+                        <div class="flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-400 to-cyan-500 shadow-lg shadow-cyan-500/20 ring-1 ring-white/20">
+                            <svg class="h-7 w-7 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                                <path d="M8 20h8"></path>
+                                <path d="M12 16v4"></path>
+                                <path d="M9.5 9.5 8 11l1.5 1.5"></path>
+                                <path d="m14.5 9.5 1.5 1.5-1.5 1.5"></path>
+                                <path d="m12.5 8.5-1 5"></path>
+                            </svg>
+                        </div>
+                    @endif
                     <div>
                         <p class="text-xs font-semibold tracking-widest text-cyan-300 uppercase">Portal Resmi Guru SMK</p>
                         <h1 class="mt-1 text-lg font-bold leading-snug text-white sm:text-xl">

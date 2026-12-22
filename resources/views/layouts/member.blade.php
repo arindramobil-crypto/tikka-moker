@@ -52,9 +52,13 @@
         >
             <div class="flex h-16 items-center justify-between border-b border-slate-800 px-5">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-cyan-500">
-                        <svg class="h-5 w-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8"></path><path d="M12 16v4"></path></svg>
-                    </div>
+                    @if (!empty($siteSettings['site_logo']))
+                        <img src="{{ asset('storage/' . $siteSettings['site_logo']) }}" alt="Logo" class="h-9 w-9 shrink-0 rounded-xl bg-white object-contain p-0.5 shadow-sm">
+                    @else
+                        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-cyan-500">
+                            <svg class="h-5 w-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8"></path><path d="M12 16v4"></path></svg>
+                        </div>
+                    @endif
                     <div class="leading-tight">
                         <span class="block text-sm font-extrabold text-white">Ruang Anggota</span>
                         <span class="block text-[11px] font-medium text-cyan-300">MGMP Informatika &amp; KKA</span>

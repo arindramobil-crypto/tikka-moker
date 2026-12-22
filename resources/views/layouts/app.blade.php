@@ -260,15 +260,19 @@
             <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
                 <div class="md:col-span-1">
                     <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-cyan-500">
-                            <svg class="h-5 w-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
-                                <path d="M8 20h8"></path>
-                                <path d="M12 16v4"></path>
-                                <path d="M9.5 9.5 8 11l1.5 1.5"></path>
-                                <path d="m14.5 9.5 1.5 1.5-1.5 1.5"></path>
-                            </svg>
-                        </div>
+                        @if (!empty($siteSettings['site_logo']))
+                            <img src="{{ asset('storage/' . $siteSettings['site_logo']) }}" alt="Logo" class="h-10 w-10 shrink-0 rounded-xl bg-white object-contain p-0.5 shadow-sm">
+                        @else
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-cyan-500">
+                                <svg class="h-5 w-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                                    <path d="M8 20h8"></path>
+                                    <path d="M12 16v4"></path>
+                                    <path d="M9.5 9.5 8 11l1.5 1.5"></path>
+                                    <path d="m14.5 9.5 1.5 1.5-1.5 1.5"></path>
+                                </svg>
+                            </div>
+                        @endif
                         <div>
                             <p class="text-sm font-bold text-white">MGMP Informatika &amp; KKA</p>
                             <p class="text-xs text-cyan-300">SMK Kabupaten Mojokerto</p>

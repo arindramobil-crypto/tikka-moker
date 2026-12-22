@@ -15,13 +15,17 @@
         <div class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-teal-500/15 blur-3xl"></div>
 
         <div class="relative w-full max-w-lg rounded-3xl border border-white/15 bg-white/5 p-8 shadow-2xl backdrop-blur-md sm:p-10">
-            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-400 to-cyan-500 shadow-lg shadow-cyan-500/20">
-                <svg class="h-6 w-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="4" width="18" height="12" rx="2"></rect>
-                    <path d="M8 20h8"></path>
-                    <path d="M12 16v4"></path>
-                </svg>
-            </div>
+            @if (!empty($siteSettings['site_logo']))
+                <img src="{{ asset('storage/' . $siteSettings['site_logo']) }}" alt="Logo" class="mx-auto h-14 w-14 rounded-2xl bg-white object-contain p-1 shadow-lg shadow-cyan-500/20">
+            @else
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-400 to-cyan-500 shadow-lg shadow-cyan-500/20">
+                    <svg class="h-6 w-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                        <path d="M8 20h8"></path>
+                        <path d="M12 16v4"></path>
+                    </svg>
+                </div>
+            @endif
             <p class="mt-3 text-xs font-bold tracking-widest text-cyan-300 uppercase">
                 MGMP Informatika &amp; KKA SMK Kab. Mojokerto
             </p>
