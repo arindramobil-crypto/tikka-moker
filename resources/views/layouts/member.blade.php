@@ -77,6 +77,10 @@
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
                     Sertifikat Saya
                 </a>
+                <a href="{{ route('kartu-anggota.index') }}" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold transition {{ request()->routeIs('kartu-anggota.*') ? 'bg-gradient-to-r from-blue-900 to-teal-700 text-white' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white' }}">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                    Kartu Anggota
+                </a>
                 <a href="{{ route('bank-modul.index') }}" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold text-slate-300 transition hover:bg-slate-800/80 hover:text-white">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     Bank Modul Publik

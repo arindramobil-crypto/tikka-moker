@@ -154,6 +154,12 @@
                             Profil Saya
                         </a>
                     </li>
+                    <li>
+                        <a href="{{ route('kartu-anggota.index') }}" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold transition {{ request()->routeIs('kartu-anggota.*') ? 'bg-gradient-to-r from-blue-900 to-teal-700 text-white' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white' }}">
+                            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                            Kartu Anggota
+                        </a>
+                    </li>
                 </ul>
 
                 {{-- Menu Khusus Super Admin --}}

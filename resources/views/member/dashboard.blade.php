@@ -9,12 +9,20 @@
         <p class="mt-1.5 max-w-2xl text-sm text-blue-100/85">
             Bagikan perangkat ajar Informatika, KKA, kisi-kisi soal, atau media lab Anda. Modul yang Anda ajukan akan ditinjau pengurus sebelum tampil di Bank Modul publik.
         </p>
-        <a
-            href="{{ route('modul-saya.create') }}"
-            class="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-teal-400 px-5 text-sm font-bold text-slate-950 transition hover:bg-teal-300"
-        >
-            + Tambah Modul Ajar
-        </a>
+        <div class="mt-5 flex flex-wrap gap-3">
+            <a
+                href="{{ route('modul-saya.create') }}"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-teal-400 px-5 text-sm font-bold text-slate-950 transition hover:bg-teal-300"
+            >
+                + Tambah Modul Ajar
+            </a>
+            <a
+                href="{{ route('kartu-anggota.index') }}"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white transition hover:bg-white/20"
+            >
+                Lihat Kartu Anggota
+            </a>
+        </div>
     </div>
 
     {{-- Statistik Modul Milik Sendiri --}}

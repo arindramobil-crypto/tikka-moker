@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\Member\MemberCardController;
 use App\Http\Controllers\Member\MemberDashboardController;
 use App\Http\Controllers\Member\MemberResourceController;
 use App\Http\Controllers\Panel\Admin\ActivityLogController;
@@ -28,6 +29,7 @@ Route::get('/pengumuman', [PublicController::class, 'announcements'])->name('pen
 Route::get('/bank-modul', [PublicController::class, 'resources'])->name('bank-modul.index');
 Route::get('/agenda', [EventController::class, 'index'])->name('agenda.index');
 Route::get('/agenda/{slug}', [EventController::class, 'show'])->name('agenda.show');
+Route::get('/verifikasi-kartu/{code}', [MemberCardController::class, 'verify'])->name('verifikasi-kartu');
 
 /*
 |--------------------------------------------------------------------------
@@ -52,6 +54,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 */
 Route::middleware(['auth', 'role:super_admin,pengurus,anggota'])->group(function () {
     Route::get('/dashboard', [MemberDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/kartu-anggota', [MemberCardController::class, 'show'])->name('kartu-anggota.index');
 
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profil.edit');
     Route::put('/profil', [ProfileController::class, 'updateProfile'])->name('profil.update');
