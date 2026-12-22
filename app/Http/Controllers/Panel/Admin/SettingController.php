@@ -27,6 +27,9 @@ class SettingController extends Controller
             'contact_email',
             'site_logo',
             'hero_banner',
+            'profile_about',
+            'profile_vision',
+            'profile_mission',
         ];
 
         $settings = Setting::whereIn('key', $keys)->pluck('value', 'key')->all();
@@ -47,6 +50,9 @@ class SettingController extends Controller
             'whatsapp_group_url' => ['nullable', 'url', 'max:500'],
             'site_tagline' => ['nullable', 'string', 'max:500'],
             'contact_email' => ['nullable', 'email', 'max:255'],
+            'profile_about' => ['nullable', 'string', 'max:3000'],
+            'profile_vision' => ['nullable', 'string', 'max:1000'],
+            'profile_mission' => ['nullable', 'string', 'max:3000'],
             'site_logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1024'],
             'hero_banner' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'remove_logo' => ['nullable', 'boolean'],
@@ -61,7 +67,7 @@ class SettingController extends Controller
             'hero_banner.max' => 'Ukuran banner hero maksimal 2 MB.',
         ]);
 
-        foreach (['site_name', 'secretariat_address', 'whatsapp_group_url', 'site_tagline', 'contact_email'] as $key) {
+        foreach (['site_name', 'secretariat_address', 'whatsapp_group_url', 'site_tagline', 'contact_email', 'profile_about', 'profile_vision', 'profile_mission'] as $key) {
             Setting::updateOrCreate(
                 ['key' => $key],
                 ['value' => $validated[$key] ?? '']

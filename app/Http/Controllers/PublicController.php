@@ -202,4 +202,29 @@ class PublicController extends Controller
             'search' => $search,
         ]);
     }
+
+    /**
+     * Display the public MGMP organization profile page.
+     */
+    public function profile(): View
+    {
+        $stats = Cache::remember('public.home.stats', now()->addMinutes(10), function () {
+            return [
+                'active_teachers' => User::where('status', 'active')->count(),
+                'total_posts' => Post::where('is_published', true)->count(),
+                'total_resources' => Resource::where('status', 'approved')->count(),
+            ];
+        });
+
+        $managers = User::whereIn('role', ['super_admin', 'pengurus'])
+            ->where('status', 'active')
+            ->orderByRaw("CASE role WHEN 'super_admin' THEN 1 ELSE 2 END")
+            ->orderBy('name')
+            ->get();
+
+        return view('public.profil-mgmp', [
+            'stats' => $stats,
+            'managers' => $managers,
+        ]);
+    }
 }

@@ -93,6 +93,28 @@
                 </div>
             </div>
 
+            <div class="space-y-4 border-t border-slate-100 pt-5">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-900">Konten Halaman Profil MGMP (`/profil-mgmp`)</h3>
+                    <p class="text-xs text-slate-500">Biarkan kosong untuk menggunakan teks bawaan yang sudah disiapkan sistem.</p>
+                </div>
+
+                <div>
+                    <label for="profile_about" class="mb-1.5 block text-sm font-semibold text-slate-700">Tentang MGMP</label>
+                    <textarea id="profile_about" name="profile_about" rows="4" placeholder="Sejarah singkat dan peran MGMP Informatika & KKA SMK Kabupaten Mojokerto..." class="block w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none">{{ old('profile_about', $settings['profile_about'] ?? '') }}</textarea>
+                </div>
+
+                <div>
+                    <label for="profile_vision" class="mb-1.5 block text-sm font-semibold text-slate-700">Visi</label>
+                    <textarea id="profile_vision" name="profile_vision" rows="2" placeholder="Tuliskan visi organisasi..." class="block w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none">{{ old('profile_vision', $settings['profile_vision'] ?? '') }}</textarea>
+                </div>
+
+                <div>
+                    <label for="profile_mission" class="mb-1.5 block text-sm font-semibold text-slate-700">Misi <span class="text-xs font-normal text-slate-400">(pisahkan setiap poin dengan baris baru / Enter)</span></label>
+                    <textarea id="profile_mission" name="profile_mission" rows="4" placeholder="Poin misi 1&#10;Poin misi 2&#10;Poin misi 3" class="block w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none">{{ old('profile_mission', $settings['profile_mission'] ?? '') }}</textarea>
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 gap-5 border-t border-slate-100 pt-5 sm:grid-cols-2">
                 <div>
                     <label for="site_logo" class="mb-1.5 block text-sm font-semibold text-slate-700">

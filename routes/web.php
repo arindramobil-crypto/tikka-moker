@@ -25,6 +25,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 Route::get('/', [PublicController::class, 'home'])->name('home');
+Route::get('/profil-mgmp', [PublicController::class, 'profile'])->name('profil-mgmp');
 Route::get('/berita', [PublicController::class, 'news'])->name('berita.index');
 Route::get('/berita/{slug}', [PublicController::class, 'showNews'])->name('berita.show');
 Route::get('/pengumuman', [PublicController::class, 'announcements'])->name('pengumuman.index');

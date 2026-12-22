@@ -68,6 +68,12 @@
                         Beranda
                     </a>
                     <a
+                        href="{{ route('profil-mgmp') }}"
+                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('profil-mgmp') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                    >
+                        Profil MGMP
+                    </a>
+                    <a
                         href="{{ route('berita.index') }}"
                         class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('berita.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
                     >
@@ -181,6 +187,12 @@
                     class="flex min-h-[44px] items-center rounded-xl px-4 text-sm font-semibold {{ request()->routeIs('home') ? 'bg-blue-50 text-blue-900' : 'text-slate-700 hover:bg-slate-100' }}"
                 >
                     Beranda
+                </a>
+                <a
+                    href="{{ route('profil-mgmp') }}"
+                    class="flex min-h-[44px] items-center rounded-xl px-4 text-sm font-semibold {{ request()->routeIs('profil-mgmp') ? 'bg-blue-50 text-blue-900' : 'text-slate-700 hover:bg-slate-100' }}"
+                >
+                    Profil MGMP
                 </a>
                 <a
                     href="{{ route('berita.index') }}"
@@ -307,6 +319,7 @@
                     <h3 class="text-sm font-semibold tracking-wider text-white uppercase">Tautan Cepat</h3>
                     <ul class="mt-4 space-y-2.5 text-sm">
                         <li><a href="{{ route('home') }}" class="text-slate-400 transition hover:text-cyan-300">Beranda</a></li>
+                        <li><a href="{{ route('profil-mgmp') }}" class="text-slate-400 transition hover:text-cyan-300">Profil MGMP</a></li>
                         <li><a href="{{ route('berita.index') }}" class="text-slate-400 transition hover:text-cyan-300">Berita Kegiatan</a></li>
                         <li><a href="{{ route('pengumuman.index') }}" class="text-slate-400 transition hover:text-cyan-300">Pengumuman Resmi</a></li>
                         <li><a href="{{ route('bank-modul.index') }}" class="text-slate-400 transition hover:text-cyan-300">Bank Modul Ajar</a></li>
