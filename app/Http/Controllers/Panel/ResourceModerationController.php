@@ -45,6 +45,115 @@ class ResourceModerationController extends Controller
     }
 
     /**
+     * Show the form for pengurus/super_admin to upload a new module directly.
+     */
+    public function create(): View
+    {
+        return view('panel.moderasi-modul.form', [
+            'resource' => null,
+            'categories' => PublicController::CATEGORIES,
+        ]);
+    }
+
+    /**
+     * Store a newly uploaded module from the management panel.
+     */
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'category' => ['required', 'in:informatika,kka,kisi_kisi,media_lab'],
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:1500'],
+            'gdrive_url' => ['required', 'url', 'max:500'],
+            'auto_approve' => ['nullable', 'boolean'],
+        ], [
+            'category.required' => 'Kategori modul wajib dipilih.',
+            'title.required' => 'Judul modul wajib diisi.',
+            'gdrive_url.required' => 'Tautan Google Drive wajib diisi.',
+            'gdrive_url.url' => 'Format tautan Google Drive tidak valid (gunakan https://...).',
+        ]);
+
+        $status = $request->boolean('auto_approve') ? 'approved' : 'pending';
+
+        $resource = Resource::create([
+            'user_id' => Auth::id(),
+            'category' => $validated['category'],
+            'title' => $validated['title'],
+            'description' => $validated['description'] ?? null,
+            'gdrive_url' => $validated['gdrive_url'],
+            'status' => $status,
+        ]);
+
+        ActivityLog::create([
+            'user_id' => Auth::id(),
+            'action' => "Mengunggah modul baru ({$status}): {$resource->title}.",
+            'created_at' => now(),
+        ]);
+
+        Cache::forget('public.home.stats');
+        Cache::forget('public.home.category_counts');
+
+        return redirect()
+            ->route('panel.moderasi-modul.index', ['status' => $status])
+            ->with('success', $status === 'approved'
+                ? "Modul \"{$resource->title}\" berhasil diunggah dan langsung tampil di Bank Modul."
+                : "Modul \"{$resource->title}\" berhasil diunggah dengan status Pending.");
+    }
+
+    /**
+     * Show the edit form for an existing module.
+     */
+    public function edit(Resource $resource): View
+    {
+        return view('panel.moderasi-modul.form', [
+            'resource' => $resource,
+            'categories' => PublicController::CATEGORIES,
+        ]);
+    }
+
+    /**
+     * Update an existing module from the management panel.
+     */
+    public function updateDetails(Request $request, Resource $resource): RedirectResponse
+    {
+        $validated = $request->validate([
+            'category' => ['required', 'in:informatika,kka,kisi_kisi,media_lab'],
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:1500'],
+            'gdrive_url' => ['required', 'url', 'max:500'],
+            'auto_approve' => ['nullable', 'boolean'],
+        ], [
+            'category.required' => 'Kategori modul wajib dipilih.',
+            'title.required' => 'Judul modul wajib diisi.',
+            'gdrive_url.required' => 'Tautan Google Drive wajib diisi.',
+            'gdrive_url.url' => 'Format tautan Google Drive tidak valid (gunakan https://...).',
+        ]);
+
+        $status = $request->boolean('auto_approve') ? 'approved' : 'pending';
+
+        $resource->update([
+            'category' => $validated['category'],
+            'title' => $validated['title'],
+            'description' => $validated['description'] ?? null,
+            'gdrive_url' => $validated['gdrive_url'],
+            'status' => $status,
+        ]);
+
+        ActivityLog::create([
+            'user_id' => Auth::id(),
+            'action' => "Memperbarui modul: {$resource->title}.",
+            'created_at' => now(),
+        ]);
+
+        Cache::forget('public.home.stats');
+        Cache::forget('public.home.category_counts');
+
+        return redirect()
+            ->route('panel.moderasi-modul.index', ['status' => $status])
+            ->with('success', "Modul \"{$resource->title}\" berhasil diperbarui.");
+    }
+
+    /**
      * Approve a submitted module.
      */
     public function update(Resource $resource): RedirectResponse

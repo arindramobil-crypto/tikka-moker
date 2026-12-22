@@ -4,24 +4,34 @@
 @section('heading', 'Moderasi Bank Modul')
 
 @section('content')
-    <div class="mb-5 flex flex-wrap gap-2">
+    <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div class="flex flex-wrap gap-2">
+            <a
+                href="{{ route('panel.moderasi-modul.index', ['status' => 'pending']) }}"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm font-semibold transition {{ $statusFilter === 'pending' ? 'bg-amber-500 text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50' }}"
+            >
+                Menunggu ({{ $counts['pending'] }})
+            </a>
+            <a
+                href="{{ route('panel.moderasi-modul.index', ['status' => 'approved']) }}"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm font-semibold transition {{ $statusFilter === 'approved' ? 'bg-teal-600 text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50' }}"
+            >
+                Disetujui ({{ $counts['approved'] }})
+            </a>
+            <a
+                href="{{ route('panel.moderasi-modul.index', ['status' => 'all']) }}"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm font-semibold transition {{ $statusFilter === 'all' ? 'bg-blue-900 text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50' }}"
+            >
+                Semua ({{ $counts['all'] }})
+            </a>
+        </div>
+
         <a
-            href="{{ route('panel.moderasi-modul.index', ['status' => 'pending']) }}"
-            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm font-semibold transition {{ $statusFilter === 'pending' ? 'bg-amber-500 text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50' }}"
+            href="{{ route('panel.moderasi-modul.create') }}"
+            class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-900 to-teal-600 px-5 text-sm font-semibold text-white shadow-sm transition hover:from-blue-800 hover:to-teal-500"
         >
-            Menunggu ({{ $counts['pending'] }})
-        </a>
-        <a
-            href="{{ route('panel.moderasi-modul.index', ['status' => 'approved']) }}"
-            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm font-semibold transition {{ $statusFilter === 'approved' ? 'bg-teal-600 text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50' }}"
-        >
-            Disetujui ({{ $counts['approved'] }})
-        </a>
-        <a
-            href="{{ route('panel.moderasi-modul.index', ['status' => 'all']) }}"
-            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm font-semibold transition {{ $statusFilter === 'all' ? 'bg-blue-900 text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50' }}"
-        >
-            Semua ({{ $counts['all'] }})
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Upload Modul Baru
         </a>
     </div>
 
@@ -80,6 +90,9 @@
                                                 </button>
                                             </form>
                                         @endif
+                                        <a href="{{ route('panel.moderasi-modul.edit', $resource) }}" class="inline-flex min-h-[38px] items-center rounded-xl border border-slate-200 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                                            Edit
+                                        </a>
                                         <form method="POST" action="{{ route('panel.moderasi-modul.destroy', $resource) }}" onsubmit="return confirm('Hapus modul {{ addslashes($resource->title) }}?')">
                                             @csrf
                                             @method('DELETE')
@@ -116,20 +129,23 @@
                         Cek tautan Google Drive &nearr;
                     </a>
 
-                    <div class="mt-3 grid {{ $resource->status === 'pending' ? 'grid-cols-2' : 'grid-cols-1' }} gap-2.5">
+                    <div class="mt-3 grid {{ $resource->status === 'pending' ? 'grid-cols-3' : 'grid-cols-2' }} gap-2">
                         @if ($resource->status === 'pending')
                             <form method="POST" action="{{ route('panel.moderasi-modul.update', $resource) }}">
                                 @csrf
                                 @method('PATCH')
-                                <button type="submit" class="flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-teal-600 text-sm font-semibold text-white">
+                                <button type="submit" class="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-xl bg-teal-600 text-xs font-semibold text-white">
                                     Setujui
                                 </button>
                             </form>
                         @endif
+                        <a href="{{ route('panel.moderasi-modul.edit', $resource) }}" class="flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">
+                            Edit
+                        </a>
                         <form method="POST" action="{{ route('panel.moderasi-modul.destroy', $resource) }}" onsubmit="return confirm('Hapus modul {{ addslashes($resource->title) }}?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-sm font-semibold text-rose-700">
+                            <button type="submit" class="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-xl border border-rose-200 bg-rose-50 text-xs font-semibold text-rose-700">
                                 Hapus
                             </button>
                         </form>

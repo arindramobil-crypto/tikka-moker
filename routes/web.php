@@ -109,8 +109,12 @@ Route::middleware(['auth', 'role:super_admin,pengurus'])
             Route::delete('/{post}', [PanelPostController::class, 'destroy'])->name('destroy');
         });
 
-        // Moderasi modul
+        // Moderasi & upload modul
         Route::get('/moderasi-modul', [ResourceModerationController::class, 'index'])->name('moderasi-modul.index');
+        Route::get('/moderasi-modul/create', [ResourceModerationController::class, 'create'])->name('moderasi-modul.create');
+        Route::post('/moderasi-modul', [ResourceModerationController::class, 'store'])->name('moderasi-modul.store');
+        Route::get('/moderasi-modul/{resource}/edit', [ResourceModerationController::class, 'edit'])->name('moderasi-modul.edit');
+        Route::put('/moderasi-modul/{resource}', [ResourceModerationController::class, 'updateDetails'])->name('moderasi-modul.update-details');
         Route::patch('/moderasi-modul/{resource}', [ResourceModerationController::class, 'update'])->name('moderasi-modul.update');
         Route::delete('/moderasi-modul/{resource}', [ResourceModerationController::class, 'destroy'])->name('moderasi-modul.destroy');
 
