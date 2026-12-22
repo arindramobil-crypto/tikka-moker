@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <x-favicon />
 
     <title>@yield('title', 'Beranda') — MGMP Informatika &amp; KKA SMK Kab. Mojokerto</title>
     <meta name="description" content="@yield('meta_description', 'Portal resmi MGMP Informatika & KKA SMK Kabupaten Mojokerto. Wadah kolaborasi, informasi, berita kegiatan, dan bank modul ajar guru SMK.')">
@@ -13,7 +14,7 @@
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:title" content="@yield('og_title', 'MGMP Informatika & KKA SMK Kabupaten Mojokerto')">
     <meta property="og:description" content="@yield('og_description', 'Wadah kolaborasi, inovasi, informasi resmi, dan bank modul ajar Guru Informatika & KKA SMK Kabupaten Mojokerto.')">
-    <meta property="og:image" content="@yield('og_image', asset('favicon.ico'))">
+    <meta property="og:image" content="@yield('og_image', !empty($siteSettings['site_logo']) ? asset('storage/' . $siteSettings['site_logo']) : asset('favicon.svg'))">
     <meta property="og:url" content="@yield('og_url', url()->current())">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('og_title', 'MGMP Informatika & KKA SMK Kabupaten Mojokerto')">

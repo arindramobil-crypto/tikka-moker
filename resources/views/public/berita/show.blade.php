@@ -2,7 +2,9 @@
 
 @php
     $plainExcerpt = \Illuminate\Support\Str::limit(trim(strip_tags($post->content)), 155);
-    $ogImage = $post->thumbnail ? asset('storage/' . $post->thumbnail) : asset('favicon.ico');
+    $ogImage = $post->thumbnail
+        ? asset('storage/' . $post->thumbnail)
+        : (!empty($siteSettings['site_logo']) ? asset('storage/' . $siteSettings['site_logo']) : asset('favicon.svg'));
 @endphp
 
 @section('title', $post->title)
