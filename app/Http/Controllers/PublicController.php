@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Gallery;
 use App\Models\Post;
 use App\Models\Resource;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class PublicController extends Controller
@@ -74,12 +76,21 @@ class PublicController extends Controller
             ->take(3)
             ->get();
 
+        $latestGalleries = Schema::hasTable('galleries')
+            ? Gallery::where('is_published', true)
+                ->orderByDesc('event_date')
+                ->latest()
+                ->take(8)
+                ->get()
+            : collect();
+
         return view('public.home', [
             'stats' => $stats,
             'categories' => self::CATEGORIES,
             'categoryCounts' => $categoryCounts,
             'latestAnnouncements' => $latestAnnouncements,
             'latestNews' => $latestNews,
+            'latestGalleries' => $latestGalleries,
         ]);
     }
 

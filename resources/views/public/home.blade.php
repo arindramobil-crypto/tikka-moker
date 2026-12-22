@@ -272,4 +272,146 @@
             </div>
         </div>
     </section>
+
+    {{-- Slider Galeri Kegiatan --}}
+    <section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+                <p class="text-xs font-bold tracking-widest text-teal-700 uppercase">Dokumentasi Kegiatan</p>
+                <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                    Galeri Kegiatan
+                </h2>
+            </div>
+            <a href="{{ route('galeri.index') }}" class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-blue-900 transition hover:text-teal-700">
+                Lihat Semua Galeri
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+        @if ($latestGalleries->isEmpty())
+            <div class="mt-6">
+                <x-empty-state
+                    title="Belum Ada Foto di Galeri"
+                    description="Dokumentasi kegiatan workshop, rapat koordinasi, dan pelatihan MGMP akan tampil di slider ini setelah diunggah pengurus."
+                />
+            </div>
+        @else
+            @php
+                $slides = $latestGalleries->map(fn ($g) => [
+                    'src' => asset('storage/' . $g->image_path),
+                    'title' => $g->title,
+                    'category' => \App\Models\Gallery::CATEGORIES[$g->category] ?? ucfirst($g->category),
+                    'date' => $g->event_date?->translatedFormat('d F Y') ?? $g->created_at?->translatedFormat('d F Y'),
+                    'description' => \Illuminate\Support\Str::limit($g->description ?? '', 130),
+                ])->values()->all();
+            @endphp
+
+            <div
+                x-data="{
+                    slides: @js($slides),
+                    active: 0,
+                    paused: false,
+                    timer: null,
+                    init() {
+                        if (this.slides.length > 1) {
+                            this.timer = setInterval(() => {
+                                if (!this.paused) this.next();
+                            }, 4500);
+                        }
+                    },
+                    next() { this.active = (this.active + 1) % this.slides.length; },
+                    prev() { this.active = (this.active - 1 + this.slides.length) % this.slides.length; },
+                    go(i) { this.active = i; },
+                }"
+                @mouseenter="paused = true"
+                @mouseleave="paused = false"
+                class="mt-6"
+            >
+                <div class="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 shadow-xl shadow-slate-900/10 sm:aspect-[16/7]">
+                    <template x-for="(slide, index) in slides" :key="index">
+                        <div
+                            x-show="active === index"
+                            x-transition:enter="transition ease-out duration-500"
+                            x-transition:enter-start="opacity-0 scale-[1.02]"
+                            x-transition:enter-end="opacity-100 scale-100"
+                            x-transition:leave="transition ease-in duration-300"
+                            x-transition:leave-start="opacity-100"
+                            x-transition:leave-end="opacity-0"
+                            class="absolute inset-0"
+                        >
+                            <img
+                                :src="slide.src"
+                                :alt="slide.title"
+                                loading="lazy"
+                                class="h-full w-full object-cover"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent"></div>
+
+                            <div class="absolute inset-x-0 bottom-0 p-5 text-white sm:p-8">
+                                <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                                    <span class="rounded-full bg-teal-400/90 px-3 py-0.5 text-slate-950 uppercase" x-text="slide.category"></span>
+                                    <span class="text-cyan-100/90" x-text="slide.date"></span>
+                                </div>
+                                <h3 class="mt-2 line-clamp-2 text-lg font-extrabold leading-snug text-white sm:text-2xl" x-text="slide.title"></h3>
+                                <p x-show="slide.description" class="mt-1 hidden max-w-2xl text-sm text-slate-200/90 sm:line-clamp-2 sm:block" x-text="slide.description"></p>
+                            </div>
+                        </div>
+                    </template>
+
+                    {{-- Counter Badge --}}
+                    <div x-show="slides.length > 1" class="absolute top-4 right-4 z-10 rounded-full bg-slate-950/60 px-3 py-1 text-xs font-bold text-white backdrop-blur">
+                        <span x-text="active + 1"></span> / <span x-text="slides.length"></span>
+                    </div>
+
+                    {{-- Tombol Prev / Next --}}
+                    <button
+                        type="button"
+                        x-show="slides.length > 1"
+                        @click="prev()"
+                        aria-label="Foto sebelumnya"
+                        class="absolute top-1/2 left-3 z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition hover:bg-white/35 active:scale-95 sm:left-5"
+                    >
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"></path></svg>
+                    </button>
+                    <button
+                        type="button"
+                        x-show="slides.length > 1"
+                        @click="next()"
+                        aria-label="Foto berikutnya"
+                        class="absolute top-1/2 right-3 z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition hover:bg-white/35 active:scale-95 sm:right-5"
+                    >
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"></path></svg>
+                    </button>
+                </div>
+
+                {{-- Dots & Strip Thumbnail (Desktop/Tablet) --}}
+                <div x-show="slides.length > 1" class="mt-4 flex flex-col items-center gap-3">
+                    <div class="flex items-center gap-2">
+                        <template x-for="(slide, index) in slides" :key="'dot-' + index">
+                            <button
+                                type="button"
+                                @click="go(index)"
+                                :aria-label="'Slide ' + (index + 1)"
+                                :class="active === index ? 'w-7 bg-teal-600' : 'w-2.5 bg-slate-300 hover:bg-slate-400'"
+                                class="h-2.5 cursor-pointer rounded-full transition-all duration-300"
+                            ></button>
+                        </template>
+                    </div>
+
+                    <div class="hidden w-full justify-center gap-2.5 overflow-x-auto pb-1 sm:flex">
+                        <template x-for="(slide, index) in slides" :key="'thumb-' + index">
+                            <button
+                                type="button"
+                                @click="go(index)"
+                                :class="active === index ? 'ring-2 ring-teal-500 opacity-100 scale-[1.03]' : 'opacity-60 hover:opacity-90'"
+                                class="h-14 w-22 shrink-0 cursor-pointer overflow-hidden rounded-xl transition"
+                            >
+                                <img :src="slide.src" :alt="slide.title" class="h-full w-full object-cover">
+                            </button>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        @endif
+    </section>
 @endsection
