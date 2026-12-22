@@ -10,6 +10,7 @@ use App\Http\Controllers\Panel\PanelDashboardController;
 use App\Http\Controllers\Panel\PanelPostController;
 use App\Http\Controllers\Panel\ResourceModerationController;
 use App\Http\Controllers\Panel\UserVerificationController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
 
@@ -47,6 +48,10 @@ Route::post('/logout', [AuthController::class, 'logout'])
 */
 Route::middleware(['auth', 'role:super_admin,pengurus,anggota'])->group(function () {
     Route::get('/dashboard', [MemberDashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/profil', [ProfileController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil', [ProfileController::class, 'updateProfile'])->name('profil.update');
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profil.password');
 
     Route::prefix('modul-saya')->name('modul-saya.')->group(function () {
         Route::get('/', [MemberResourceController::class, 'index'])->name('index');

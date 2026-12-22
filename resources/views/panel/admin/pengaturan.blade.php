@@ -9,7 +9,7 @@
             Perbarui identitas organisasi, alamat sekretariat, tautan grup WhatsApp resmi, dan deskripsi singkat website.
         </p>
 
-        <form method="POST" action="{{ route('panel.admin.pengaturan.update') }}" class="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <form method="POST" action="{{ route('panel.admin.pengaturan.update') }}" enctype="multipart/form-data" class="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
             @csrf
             @method('PUT')
 
@@ -89,6 +89,52 @@
                         value="{{ old('whatsapp_group_url', $settings['whatsapp_group_url'] ?? '') }}"
                         placeholder="https://chat.whatsapp.com/..."
                         class="min-h-[44px] block w-full rounded-xl border border-slate-300 bg-slate-50 px-4 text-sm text-slate-900 focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:outline-none"
+                    >
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 border-t border-slate-100 pt-5 sm:grid-cols-2">
+                <div>
+                    <label for="site_logo" class="mb-1.5 block text-sm font-semibold text-slate-700">
+                        Logo MGMP <span class="text-xs font-normal text-slate-400">(opsional, maks. 1 MB)</span>
+                    </label>
+                    @if (!empty($settings['site_logo']))
+                        <div class="mb-2.5 flex items-center gap-3">
+                            <img src="{{ asset('storage/' . $settings['site_logo']) }}" alt="Logo MGMP" class="h-12 w-12 rounded-xl border border-slate-200 object-contain p-1">
+                            <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-rose-600">
+                                <input type="checkbox" name="remove_logo" value="1" class="h-3.5 w-3.5 rounded border-slate-300 text-rose-600">
+                                Hapus logo
+                            </label>
+                        </div>
+                    @endif
+                    <input
+                        id="site_logo"
+                        name="site_logo"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        class="block w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
+                    >
+                </div>
+
+                <div>
+                    <label for="hero_banner" class="mb-1.5 block text-sm font-semibold text-slate-700">
+                        Banner Hero Beranda <span class="text-xs font-normal text-slate-400">(opsional, maks. 2 MB)</span>
+                    </label>
+                    @if (!empty($settings['hero_banner']))
+                        <div class="mb-2.5 flex items-center gap-3">
+                            <img src="{{ asset('storage/' . $settings['hero_banner']) }}" alt="Banner Hero" class="h-12 w-20 rounded-xl border border-slate-200 object-cover">
+                            <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-rose-600">
+                                <input type="checkbox" name="remove_hero_banner" value="1" class="h-3.5 w-3.5 rounded border-slate-300 text-rose-600">
+                                Hapus banner
+                            </label>
+                        </div>
+                    @endif
+                    <input
+                        id="hero_banner"
+                        name="hero_banner"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        class="block w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
                     >
                 </div>
             </div>

@@ -34,16 +34,20 @@
             <div class="flex h-16 items-center justify-between gap-4 sm:h-18">
                 {{-- Brand --}}
                 <a href="{{ route('home') }}" class="flex min-h-[44px] items-center gap-3 focus:outline-none">
-                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 via-blue-900 to-teal-600 shadow-sm">
-                        <svg class="h-5 w-5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="4" width="18" height="12" rx="2"></rect>
-                            <path d="M8 20h8"></path>
-                            <path d="M12 16v4"></path>
-                            <path d="M9.5 9.5 8 11l1.5 1.5"></path>
-                            <path d="m14.5 9.5 1.5 1.5-1.5 1.5"></path>
-                            <path d="m12.5 8.5-1 5"></path>
-                        </svg>
-                    </div>
+                    @if (!empty($siteSettings['site_logo']))
+                        <img src="{{ asset('storage/' . $siteSettings['site_logo']) }}" alt="Logo" class="h-10 w-10 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-0.5 shadow-sm">
+                    @else
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 via-blue-900 to-teal-600 shadow-sm">
+                            <svg class="h-5 w-5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                                <path d="M8 20h8"></path>
+                                <path d="M12 16v4"></path>
+                                <path d="M9.5 9.5 8 11l1.5 1.5"></path>
+                                <path d="m14.5 9.5 1.5 1.5-1.5 1.5"></path>
+                                <path d="m12.5 8.5-1 5"></path>
+                            </svg>
+                        </div>
+                    @endif
                     <div class="leading-tight">
                         <span class="block text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">
                             MGMP Informatika &amp; KKA
@@ -246,8 +250,28 @@
                         </div>
                     </div>
                     <p class="mt-4 text-sm leading-relaxed text-slate-400">
-                        Wadah kolaborasi, pengembangan kompetensi, dan berbagi perangkat ajar Guru Informatika serta Koding dan Kecerdasan Artifisial (KKA) SMK se-Kabupaten Mojokerto.
+                        {{ $siteSettings['site_tagline'] ?? 'Wadah kolaborasi, pengembangan kompetensi, dan berbagi perangkat ajar Guru Informatika serta Koding dan Kecerdasan Artifisial (KKA) SMK se-Kabupaten Mojokerto.' }}
                     </p>
+                    @if (!empty($siteSettings['secretariat_address']))
+                        <p class="mt-3 text-xs leading-relaxed text-slate-500">
+                            {{ $siteSettings['secretariat_address'] }}
+                        </p>
+                    @endif
+                    @if (!empty($siteSettings['contact_email']))
+                        <p class="mt-1.5 text-xs text-slate-400">
+                            <a href="mailto:{{ $siteSettings['contact_email'] }}" class="hover:text-cyan-300">{{ $siteSettings['contact_email'] }}</a>
+                        </p>
+                    @endif
+                    @if (!empty($siteSettings['whatsapp_group_url']))
+                        <a
+                            href="{{ $siteSettings['whatsapp_group_url'] }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="mt-4 inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-emerald-600/20 px-3.5 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-500/30 transition hover:bg-emerald-600 hover:text-white"
+                        >
+                            Gabung Grup WhatsApp Resmi &nearr;
+                        </a>
+                    @endif
                 </div>
 
                 <div>

@@ -77,6 +77,10 @@
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     Bank Modul Publik
                 </a>
+                <a href="{{ route('profil.edit') }}" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold transition {{ request()->routeIs('profil.*') ? 'bg-gradient-to-r from-blue-900 to-teal-700 text-white' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white' }}">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    Profil Saya
+                </a>
 
                 @if (in_array(auth()->user()->role, ['super_admin', 'pengurus'], true))
                     <div class="pt-4">
@@ -114,9 +118,15 @@
                         <p class="text-sm font-semibold text-slate-900">{{ auth()->user()->name }}</p>
                         <p class="text-xs font-medium text-teal-700">{{ auth()->user()->school_name ?: 'Anggota MGMP' }}</p>
                     </div>
-                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-900 to-teal-600 text-sm font-bold text-white">
-                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-                    </div>
+                    @if (auth()->user()->avatar)
+                        <a href="{{ route('profil.edit') }}" class="shrink-0">
+                            <img src="{{ asset('storage/' . auth()->user()->avatar) }}" alt="" class="h-10 w-10 rounded-full border border-slate-200 object-cover">
+                        </a>
+                    @else
+                        <a href="{{ route('profil.edit') }}" class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-900 to-teal-600 text-sm font-bold text-white">
+                            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                        </a>
+                    @endif
                 </div>
             </header>
 

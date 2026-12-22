@@ -7,6 +7,14 @@
 @section('content')
     {{-- Hero Section --}}
     <section class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">
+        @if (!empty($siteSettings['hero_banner']))
+            <img
+                src="{{ asset('storage/' . $siteSettings['hero_banner']) }}"
+                alt="Banner MGMP"
+                class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
+            >
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/90 via-blue-950/80 to-slate-900/70"></div>
+        @endif
         <div class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-cyan-500/15 blur-3xl"></div>
         <div class="pointer-events-none absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-teal-500/15 blur-3xl"></div>
 
