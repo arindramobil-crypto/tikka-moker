@@ -84,6 +84,12 @@
                     >
                         Bank Modul
                     </a>
+                    <a
+                        href="{{ route('agenda.index') }}"
+                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('agenda.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                    >
+                        Agenda
+                    </a>
                 </nav>
 
                 {{-- Tombol Auth Desktop --}}
@@ -187,6 +193,12 @@
                 >
                     Bank Modul
                 </a>
+                <a
+                    href="{{ route('agenda.index') }}"
+                    class="flex min-h-[44px] items-center rounded-xl px-4 text-sm font-semibold {{ request()->routeIs('agenda.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-700 hover:bg-slate-100' }}"
+                >
+                    Agenda
+                </a>
 
                 <div class="mt-3 grid grid-cols-1 gap-2.5 border-t border-slate-100 pt-3 sm:grid-cols-2">
                     @auth
@@ -281,6 +293,7 @@
                         <li><a href="{{ route('berita.index') }}" class="text-slate-400 transition hover:text-cyan-300">Berita Kegiatan</a></li>
                         <li><a href="{{ route('pengumuman.index') }}" class="text-slate-400 transition hover:text-cyan-300">Pengumuman Resmi</a></li>
                         <li><a href="{{ route('bank-modul.index') }}" class="text-slate-400 transition hover:text-cyan-300">Bank Modul Ajar</a></li>
+                        <li><a href="{{ route('agenda.index') }}" class="text-slate-400 transition hover:text-cyan-300">Agenda Kegiatan</a></li>
                     </ul>
                 </div>
 

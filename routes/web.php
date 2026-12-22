@@ -1,12 +1,14 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\Member\MemberDashboardController;
 use App\Http\Controllers\Member\MemberResourceController;
 use App\Http\Controllers\Panel\Admin\ActivityLogController;
 use App\Http\Controllers\Panel\Admin\ManageUsersController;
 use App\Http\Controllers\Panel\Admin\SettingController;
 use App\Http\Controllers\Panel\PanelDashboardController;
+use App\Http\Controllers\Panel\PanelEventController;
 use App\Http\Controllers\Panel\PanelPostController;
 use App\Http\Controllers\Panel\ResourceModerationController;
 use App\Http\Controllers\Panel\UserVerificationController;
@@ -24,6 +26,8 @@ Route::get('/berita', [PublicController::class, 'news'])->name('berita.index');
 Route::get('/berita/{slug}', [PublicController::class, 'showNews'])->name('berita.show');
 Route::get('/pengumuman', [PublicController::class, 'announcements'])->name('pengumuman.index');
 Route::get('/bank-modul', [PublicController::class, 'resources'])->name('bank-modul.index');
+Route::get('/agenda', [EventController::class, 'index'])->name('agenda.index');
+Route::get('/agenda/{slug}', [EventController::class, 'show'])->name('agenda.show');
 
 /*
 |--------------------------------------------------------------------------
@@ -52,6 +56,10 @@ Route::middleware(['auth', 'role:super_admin,pengurus,anggota'])->group(function
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profil.edit');
     Route::put('/profil', [ProfileController::class, 'updateProfile'])->name('profil.update');
     Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profil.password');
+
+    Route::post('/agenda/{event}/presensi', [EventController::class, 'attend'])->name('agenda.attend');
+    Route::get('/sertifikat-saya', [EventController::class, 'myCertificates'])->name('sertifikat.index');
+    Route::get('/sertifikat/{attendance}/cetak', [EventController::class, 'printCertificate'])->name('sertifikat.cetak');
 
     Route::prefix('modul-saya')->name('modul-saya.')->group(function () {
         Route::get('/', [MemberResourceController::class, 'index'])->name('index');
@@ -102,6 +110,19 @@ Route::middleware(['auth', 'role:super_admin,pengurus'])
         Route::get('/moderasi-modul', [ResourceModerationController::class, 'index'])->name('moderasi-modul.index');
         Route::patch('/moderasi-modul/{resource}', [ResourceModerationController::class, 'update'])->name('moderasi-modul.update');
         Route::delete('/moderasi-modul/{resource}', [ResourceModerationController::class, 'destroy'])->name('moderasi-modul.destroy');
+
+        // Agenda & daftar hadir
+        Route::prefix('agenda')->name('agenda.')->group(function () {
+            Route::get('/', [PanelEventController::class, 'index'])->name('index');
+            Route::get('/create', [PanelEventController::class, 'create'])->name('create');
+            Route::post('/', [PanelEventController::class, 'store'])->name('store');
+            Route::get('/{event}/edit', [PanelEventController::class, 'edit'])->name('edit');
+            Route::put('/{event}', [PanelEventController::class, 'update'])->name('update');
+            Route::patch('/{event}/toggle-presensi', [PanelEventController::class, 'toggleAttendance'])->name('toggle-presensi');
+            Route::get('/{event}/peserta', [PanelEventController::class, 'attendees'])->name('peserta');
+            Route::get('/{event}/peserta/export', [PanelEventController::class, 'exportAttendees'])->name('peserta.export');
+            Route::delete('/{event}', [PanelEventController::class, 'destroy'])->name('destroy');
+        });
 
         /*
         |--------------------------------------------------------------------------
