@@ -1,59 +1,112 @@
 @extends('layouts.panel')
 
-@section('title', 'Dashboard')
-@section('heading', 'Ringkasan Panel Pengurus')
+@section('title', 'Dashboard & Analitik')
+@section('heading', 'Dashboard Analitik Pengurus')
 
 @section('content')
-    {{-- Kartu Statistik --}}
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <a href="{{ route('panel.verifikasi-user.index') }}" class="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-amber-300 hover:shadow-md">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-bold tracking-wider text-slate-500 uppercase">Guru Pending</span>
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                </span>
-            </div>
-            <p class="mt-3 text-3xl font-extrabold text-slate-900">{{ number_format($summary['pending_users']) }}</p>
-            <p class="mt-1 text-xs text-amber-700 group-hover:underline">Menunggu verifikasi &rarr;</p>
+    {{-- Kartu KPI Ringkasan --}}
+    <div class="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-6">
+        <a href="{{ route('panel.verifikasi-user.index') }}" class="group rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-amber-300 hover:shadow-md">
+            <p class="text-[11px] font-bold tracking-wider text-slate-500 uppercase">Guru Pending</p>
+            <p class="mt-2 text-2xl font-extrabold text-amber-600 sm:text-3xl">{{ number_format($summary['pending_users']) }}</p>
+            <p class="mt-1 text-[11px] font-medium text-amber-700 group-hover:underline">Verifikasi &rarr;</p>
         </a>
 
-        <a href="{{ route('panel.berita.index') }}" class="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-blue-300 hover:shadow-md">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-bold tracking-wider text-slate-500 uppercase">Total Berita</span>
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-900">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path></svg>
-                </span>
-            </div>
-            <p class="mt-3 text-3xl font-extrabold text-slate-900">{{ number_format($summary['total_berita']) }}</p>
-            <p class="mt-1 text-xs text-blue-800 group-hover:underline">Kelola berita &rarr;</p>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <p class="text-[11px] font-bold tracking-wider text-slate-500 uppercase">Guru Aktif</p>
+            <p class="mt-2 text-2xl font-extrabold text-blue-950 sm:text-3xl">{{ number_format($summary['active_users']) }}</p>
+            <p class="mt-1 text-[11px] text-slate-400">Anggota terverifikasi</p>
+        </div>
+
+        <a href="{{ route('panel.berita.index') }}" class="group rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-blue-300 hover:shadow-md">
+            <p class="text-[11px] font-bold tracking-wider text-slate-500 uppercase">Berita</p>
+            <p class="mt-2 text-2xl font-extrabold text-blue-900 sm:text-3xl">{{ number_format($summary['total_berita']) }}</p>
+            <p class="mt-1 text-[11px] font-medium text-blue-800 group-hover:underline">Kelola &rarr;</p>
         </a>
 
-        <a href="{{ route('panel.pengumuman.index') }}" class="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-md">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-bold tracking-wider text-slate-500 uppercase">Pengumuman</span>
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
-                </span>
-            </div>
-            <p class="mt-3 text-3xl font-extrabold text-slate-900">{{ number_format($summary['total_pengumuman']) }}</p>
-            <p class="mt-1 text-xs text-teal-700 group-hover:underline">Kelola pengumuman &rarr;</p>
+        <a href="{{ route('panel.pengumuman.index') }}" class="group rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-teal-300 hover:shadow-md">
+            <p class="text-[11px] font-bold tracking-wider text-slate-500 uppercase">Pengumuman</p>
+            <p class="mt-2 text-2xl font-extrabold text-teal-700 sm:text-3xl">{{ number_format($summary['total_pengumuman']) }}</p>
+            <p class="mt-1 text-[11px] font-medium text-teal-700 group-hover:underline">Kelola &rarr;</p>
         </a>
 
-        <a href="{{ route('panel.moderasi-modul.index') }}" class="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-cyan-300 hover:shadow-md">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-bold tracking-wider text-slate-500 uppercase">Modul Pending</span>
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
-                </span>
-            </div>
-            <p class="mt-3 text-3xl font-extrabold text-slate-900">{{ number_format($summary['pending_resources']) }}</p>
-            <p class="mt-1 text-xs text-cyan-700 group-hover:underline">Moderasi modul &rarr;</p>
+        <a href="{{ route('panel.moderasi-modul.index') }}" class="group rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-cyan-300 hover:shadow-md">
+            <p class="text-[11px] font-bold tracking-wider text-slate-500 uppercase">Modul Pending</p>
+            <p class="mt-2 text-2xl font-extrabold text-cyan-700 sm:text-3xl">{{ number_format($summary['pending_resources']) }}</p>
+            <p class="mt-1 text-[11px] font-medium text-cyan-700 group-hover:underline">Moderasi &rarr;</p>
+        </a>
+
+        <a href="{{ route('panel.agenda.index') }}" class="group rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-emerald-300 hover:shadow-md">
+            <p class="text-[11px] font-bold tracking-wider text-slate-500 uppercase">Agenda</p>
+            <p class="mt-2 text-2xl font-extrabold text-emerald-700 sm:text-3xl">{{ number_format($summary['total_events']) }}</p>
+            <p class="mt-1 text-[11px] font-medium text-emerald-700 group-hover:underline">Kelola &rarr;</p>
         </a>
     </div>
 
+    {{-- Grid Grafik Interaktif (Chart.js) --}}
+    <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {{-- Grafik 1: Tren Pertumbuhan 6 Bulan Terakhir --}}
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-2">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">Tren Pertumbuhan Anggota &amp; Modul</h2>
+                    <p class="text-xs text-slate-500">Statistik pendaftaran guru dan modul disetujui dalam 6 bulan terakhir.</p>
+                </div>
+                <span class="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-900">6 Bulan</span>
+            </div>
+            <div class="relative h-64">
+                <canvas id="chartTrend"></canvas>
+            </div>
+        </section>
+
+        {{-- Grafik 2: Distribusi Modul per Kategori --}}
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div class="mb-4">
+                <h2 class="text-base font-bold text-slate-900">Distribusi Bank Modul</h2>
+                <p class="text-xs text-slate-500">Komposisi {{ $summary['approved_resources'] }} modul ajar yang telah disetujui.</p>
+            </div>
+            <div class="relative h-64">
+                <canvas id="chartCategories"></canvas>
+            </div>
+        </section>
+
+        {{-- Grafik 3: Top SMK Paling Aktif --}}
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-2">
+            <div class="mb-4">
+                <h2 class="text-base font-bold text-slate-900">Top 6 SMK Paling Aktif</h2>
+                <p class="text-xs text-slate-500">Berdasarkan jumlah guru anggota aktif dari masing-masing sekolah.</p>
+            </div>
+            @if (empty($chartData['schools']['labels']))
+                <p class="rounded-xl bg-slate-50 p-6 text-center text-sm text-slate-500">Belum ada data sekolah aktif untuk ditampilkan.</p>
+            @else
+                <div class="relative h-60">
+                    <canvas id="chartSchools"></canvas>
+                </div>
+            @endif
+        </section>
+
+        {{-- Grafik 4: Kehadiran Agenda --}}
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div class="mb-4">
+                <h2 class="text-base font-bold text-slate-900">Kehadiran Agenda</h2>
+                <p class="text-xs text-slate-500">Jumlah peserta hadir pada agenda kegiatan terbaru.</p>
+            </div>
+            @if (empty($chartData['events']['labels']))
+                <div class="flex h-60 flex-col items-center justify-center rounded-xl bg-slate-50 p-6 text-center">
+                    <p class="text-sm font-medium text-slate-600">Belum ada data agenda.</p>
+                    <a href="{{ route('panel.agenda.create') }}" class="mt-2 text-xs font-semibold text-teal-700 hover:underline">+ Buat Agenda Pertama</a>
+                </div>
+            @else
+                <div class="relative h-60">
+                    <canvas id="chartEvents"></canvas>
+                </div>
+            @endif
+        </section>
+    </div>
+
+    {{-- Panel Antrean & Aktivitas --}}
     <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {{-- Antrean Verifikasi Guru --}}
-        <section class="rounded-2xl border border-slate-200 bg-white p-5">
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
             <div class="flex items-center justify-between">
                 <h2 class="text-base font-bold text-slate-900">Guru Menunggu Verifikasi</h2>
                 <a href="{{ route('panel.verifikasi-user.index') }}" class="text-xs font-semibold text-teal-700 hover:underline">Lihat semua</a>
@@ -77,8 +130,7 @@
             @endif
         </section>
 
-        {{-- Aktivitas Terbaru --}}
-        <section class="rounded-2xl border border-slate-200 bg-white p-5">
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
             <div class="flex items-center justify-between">
                 <h2 class="text-base font-bold text-slate-900">Aktivitas Terbaru</h2>
                 @if (auth()->user()->role === 'super_admin')
@@ -101,4 +153,140 @@
             @endif
         </section>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof window.Chart === 'undefined') return;
+
+            const data = @json($chartData);
+            const commonFont = { family: "'Plus Jakarta Sans', system-ui, sans-serif" };
+
+            // 1. Line Chart: Tren Anggota & Modul
+            const trendEl = document.getElementById('chartTrend');
+            if (trendEl) {
+                new window.Chart(trendEl, {
+                    type: 'line',
+                    data: {
+                        labels: data.trend.labels,
+                        datasets: [
+                            {
+                                label: 'Pendaftar Baru',
+                                data: data.trend.users,
+                                borderColor: '#1e3a8a',
+                                backgroundColor: 'rgba(30, 58, 138, 0.12)',
+                                fill: true,
+                                tension: 0.35,
+                                borderWidth: 2.5,
+                                pointRadius: 4,
+                                pointBackgroundColor: '#1e3a8a',
+                            },
+                            {
+                                label: 'Modul Disetujui',
+                                data: data.trend.resources,
+                                borderColor: '#0d9488',
+                                backgroundColor: 'rgba(13, 148, 136, 0.12)',
+                                fill: true,
+                                tension: 0.35,
+                                borderWidth: 2.5,
+                                pointRadius: 4,
+                                pointBackgroundColor: '#0d9488',
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: {
+                            legend: { position: 'top', labels: { font: commonFont, usePointStyle: true } },
+                        },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { precision: 0, font: commonFont }, grid: { color: '#f1f5f9' } },
+                            x: { ticks: { font: commonFont }, grid: { display: false } },
+                        },
+                    },
+                });
+            }
+
+            // 2. Doughnut Chart: Kategori Bank Modul
+            const catEl = document.getElementById('chartCategories');
+            if (catEl) {
+                new window.Chart(catEl, {
+                    type: 'doughnut',
+                    data: {
+                        labels: data.categories.labels,
+                        datasets: [{
+                            data: data.categories.values,
+                            backgroundColor: ['#0f2963', '#0d9488', '#f59e0b', '#06b6d4'],
+                            borderWidth: 2,
+                            borderColor: '#ffffff',
+                            hoverOffset: 6,
+                        }],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '62%',
+                        plugins: {
+                            legend: { position: 'bottom', labels: { font: commonFont, usePointStyle: true, padding: 14 } },
+                        },
+                    },
+                });
+            }
+
+            // 3. Horizontal Bar Chart: Top 6 SMK
+            const schoolEl = document.getElementById('chartSchools');
+            if (schoolEl && data.schools.labels.length) {
+                new window.Chart(schoolEl, {
+                    type: 'bar',
+                    data: {
+                        labels: data.schools.labels,
+                        datasets: [{
+                            label: 'Guru Aktif',
+                            data: data.schools.values,
+                            backgroundColor: '#1d4ed8',
+                            borderRadius: 8,
+                            barThickness: 22,
+                        }],
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { beginAtZero: true, ticks: { precision: 0, font: commonFont }, grid: { color: '#f1f5f9' } },
+                            y: { ticks: { font: commonFont }, grid: { display: false } },
+                        },
+                    },
+                });
+            }
+
+            // 4. Bar Chart: Kehadiran Agenda
+            const eventEl = document.getElementById('chartEvents');
+            if (eventEl && data.events.labels.length) {
+                new window.Chart(eventEl, {
+                    type: 'bar',
+                    data: {
+                        labels: data.events.labels,
+                        datasets: [{
+                            label: 'Peserta Hadir',
+                            data: data.events.values,
+                            backgroundColor: '#0d9488',
+                            borderRadius: 8,
+                        }],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { precision: 0, font: commonFont }, grid: { color: '#f1f5f9' } },
+                            x: { ticks: { font: { ...commonFont, size: 10 } }, grid: { display: false } },
+                        },
+                    },
+                });
+            }
+        });
+    </script>
 @endsection
