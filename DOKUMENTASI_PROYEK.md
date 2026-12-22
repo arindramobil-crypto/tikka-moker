@@ -72,6 +72,22 @@ Aplikasi web ringan dan profesional untuk **MGMP Informatika & KKA SMK Kabupaten
 
 ---
 
+## Tahap 6 — Profil, Pengaturan Dinamis & Logo/Banner
+- **`ProfileController`** (`/profil`) — edit nama, asal SMK, NIP, upload/hapus avatar, dan ganti kata sandi aman (`current_password`).
+- **`AppServiceProvider`** membagikan `$siteSettings` (di-cache 10 menit) ke semua view (Header, Footer, Auth, Beranda).
+- **`SettingController`** mendukung upload/hapus **Logo MGMP** & **Banner Hero Beranda** serta menampilkan tautan **Grup WhatsApp Resmi** di footer.
+
+## Tahap 7 — Agenda Kegiatan, Presensi & E-Sertifikat
+- Tabel & Model: `events` (`Event`) dan `event_attendances` (`EventAttendance`, unique per user/event + nomor sertifikat unik otomatis).
+- Publik & Anggota: `/agenda`, `/agenda/{slug}` (form daftar hadir saat presensi dibuka), `/sertifikat-saya`, dan `/sertifikat/{attendance}/cetak` (A4 landscape siap cetak / PDF).
+- Panel Pengurus: `/panel/agenda` (CRUD agenda, toggle buka/tutup presensi, rekap peserta, dan export CSV/Excel UTF-8 BOM).
+
+## Tahap 8 — Pencarian/Filter Lanjutan & Export Data Anggota
+- `/panel/admin/kelola-pengurus` dilengkapi pencarian (nama/email/asal SMK/NIP), filter peran & status, serta tombol **Export CSV / Excel** (UTF-8 BOM) mengikuti filter aktif.
+- `/panel/admin/log-aktivitas` dilengkapi pencarian aksi atau nama pelaku.
+
+---
+
 ## Perubahan Domain ke `tikka-moker.org`
 - `.env` & `.env.example`: `APP_URL=https://tikka-moker.org`, `MAIL_FROM_ADDRESS="sekretariat@tikka-moker.org"`.
 - Semua email seeder, database SQLite aktif, serta placeholder form login/register/pengaturan diubah ke `@tikka-moker.org`.

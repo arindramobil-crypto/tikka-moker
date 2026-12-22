@@ -134,6 +134,7 @@ Route::middleware(['auth', 'role:super_admin,pengurus'])
             ->name('admin.')
             ->group(function () {
                 Route::get('/kelola-pengurus', [ManageUsersController::class, 'index'])->name('kelola-pengurus');
+                Route::get('/kelola-pengurus/export', [ManageUsersController::class, 'export'])->name('kelola-pengurus.export');
                 Route::patch('/kelola-pengurus/{user}/role', [ManageUsersController::class, 'updateRole'])->name('kelola-pengurus.role');
                 Route::delete('/kelola-pengurus/{user}', [ManageUsersController::class, 'destroy'])->name('kelola-pengurus.destroy');
 

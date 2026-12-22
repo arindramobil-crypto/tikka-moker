@@ -4,9 +4,65 @@
 @section('heading', 'Kelola Pengurus & Anggota Aktif')
 
 @section('content')
-    <p class="mb-5 text-sm text-slate-600">
-        Kelola seluruh akun aktif. Anda dapat menaikkan peran <strong>anggota</strong> menjadi <strong>pengurus</strong>, menurunkan kembali ke anggota, atau menghapus akun (akun Super Admin sendiri dilindungi).
-    </p>
+    <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <p class="text-sm text-slate-600">
+            Kelola seluruh akun pengguna, cari berdasarkan nama/SMK/NIP, ubah peran, atau ekspor data anggota ke CSV/Excel.
+        </p>
+        <a
+            href="{{ route('panel.admin.kelola-pengurus.export', request()->query()) }}"
+            class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+        >
+            Export CSV / Excel
+        </a>
+    </div>
+
+    {{-- Bar Filter & Pencarian Lanjutan --}}
+    <form method="GET" action="{{ route('panel.admin.kelola-pengurus') }}" class="mb-5 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:grid-cols-12">
+        <div class="sm:col-span-5">
+            <input
+                type="text"
+                name="q"
+                value="{{ $search }}"
+                placeholder="Cari nama, email, asal SMK, atau NIP..."
+                class="min-h-[44px] block w-full rounded-xl border border-slate-300 bg-slate-50 px-4 text-sm text-slate-900 placeholder-slate-400 focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:outline-none"
+            >
+        </div>
+        <div class="sm:col-span-2">
+            <select name="role" class="min-h-[44px] block w-full rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none">
+                <option value="all" {{ $roleFilter === 'all' ? 'selected' : '' }}>Semua Peran</option>
+                <option value="super_admin" {{ $roleFilter === 'super_admin' ? 'selected' : '' }}>Super Admin</option>
+                <option value="pengurus" {{ $roleFilter === 'pengurus' ? 'selected' : '' }}>Pengurus</option>
+                <option value="anggota" {{ $roleFilter === 'anggota' ? 'selected' : '' }}>Anggota</option>
+            </select>
+        </div>
+        <div class="sm:col-span-3">
+            <select name="status" class="min-h-[44px] block w-full rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none">
+                <option value="active" {{ $statusFilter === 'active' ? 'selected' : '' }}>Aktif ({{ $counts['active'] }})</option>
+                <option value="pending" {{ $statusFilter === 'pending' ? 'selected' : '' }}>Pending ({{ $counts['pending'] }})</option>
+                <option value="rejected" {{ $statusFilter === 'rejected' ? 'selected' : '' }}>Ditolak ({{ $counts['rejected'] }})</option>
+                <option value="all" {{ $statusFilter === 'all' ? 'selected' : '' }}>Semua Status</option>
+            </select>
+        </div>
+        <div class="flex gap-2 sm:col-span-2">
+            <button type="submit" class="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-xl bg-blue-900 px-4 text-sm font-semibold text-white hover:bg-teal-600">
+                Filter
+            </button>
+            @if ($search !== '' || $roleFilter !== 'all' || $statusFilter !== 'active')
+                <a href="{{ route('panel.admin.kelola-pengurus') }}" class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 px-3 text-xs font-semibold text-slate-600 hover:bg-slate-100">
+                    Reset
+                </a>
+            @endif
+        </div>
+    </form>
+
+    @if ($users->isEmpty())
+        <x-empty-state
+            title="Data Pengguna Tidak Ditemukan"
+            description="Tidak ada akun yang cocok dengan filter atau kata kunci pencarian Anda."
+            :action-url="route('panel.admin.kelola-pengurus')"
+            action-label="Reset Filter"
+        />
+    @else
 
     {{-- Desktop Table --}}
     <div class="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs md:block">
@@ -148,4 +204,5 @@
     <div class="mt-6">
         {{ $users->links() }}
     </div>
+    @endif
 @endsection
