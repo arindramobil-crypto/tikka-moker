@@ -56,6 +56,10 @@
                 print-color-adjust: exact !important;
                 break-inside: avoid !important;
             }
+            .print-photo-3x4 {
+                width: 22.5mm !important;
+                height: 30mm !important;
+            }
         }
     </style>
 
@@ -154,13 +158,13 @@
 
                     {{-- Body Identitas Putih Mutiara (Kontras Tajam & Elegan) --}}
                     <div class="relative z-10 flex flex-1 items-center gap-4 px-5 py-3 sm:gap-5 sm:px-6">
-                        {{-- Foto + Bingkai Emas/Teal --}}
+                        {{-- Foto 3x4 + Bingkai Emas/Teal --}}
                         <div class="relative shrink-0">
                             <div class="rounded-2xl bg-gradient-to-br from-amber-400 via-teal-500 to-blue-900 p-[2.5px] shadow-md">
                                 @if ($user->avatar)
-                                    <img src="{{ asset('storage/' . $user->avatar) }}" alt="{{ $user->name }}" class="h-20 w-18 rounded-[13px] bg-white object-cover sm:h-26 sm:w-22">
+                                    <img src="{{ asset('storage/' . $user->avatar) }}" alt="{{ $user->name }}" class="aspect-[3/4] w-[78px] rounded-[13px] bg-white object-cover sm:w-[96px]">
                                 @else
-                                    <div class="flex h-20 w-18 items-center justify-center rounded-[13px] bg-gradient-to-br from-blue-950 via-blue-800 to-teal-600 text-2xl font-extrabold text-white sm:h-26 sm:w-22 sm:text-3xl">
+                                    <div class="flex aspect-[3/4] w-[78px] items-center justify-center rounded-[13px] bg-gradient-to-br from-blue-950 via-blue-800 to-teal-600 text-2xl font-extrabold text-white sm:w-[96px] sm:text-3xl">
                                         {{ strtoupper(substr($user->name, 0, 1)) }}
                                     </div>
                                 @endif
@@ -289,9 +293,9 @@
                 <div class="relative z-10 flex flex-1 items-center gap-3 px-4 py-2">
                     <div class="shrink-0 rounded-xl bg-gradient-to-br from-amber-400 via-teal-500 to-blue-900 p-[2px]">
                         @if ($user->avatar)
-                            <img src="{{ asset('storage/' . $user->avatar) }}" alt="{{ $user->name }}" class="h-16 w-14 rounded-[10px] bg-white object-cover">
+                            <img src="{{ asset('storage/' . $user->avatar) }}" alt="{{ $user->name }}" class="print-photo-3x4 aspect-[3/4] w-[66px] rounded-[10px] bg-white object-cover">
                         @else
-                            <div class="flex h-16 w-14 items-center justify-center rounded-[10px] bg-gradient-to-br from-blue-950 via-blue-800 to-teal-600 text-lg font-extrabold text-white">
+                            <div class="print-photo-3x4 flex aspect-[3/4] w-[66px] items-center justify-center rounded-[10px] bg-gradient-to-br from-blue-950 via-blue-800 to-teal-600 text-lg font-extrabold text-white">
                                 {{ strtoupper(substr($user->name, 0, 1)) }}
                             </div>
                         @endif
