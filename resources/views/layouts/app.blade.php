@@ -10,15 +10,27 @@
     <meta name="description" content="@yield('meta_description', 'Portal resmi MGMP Informatika & KKA SMK Kabupaten Mojokerto. Wadah kolaborasi, informasi, berita kegiatan, dan bank modul ajar guru SMK.')">
 
     {{-- Open Graph / WhatsApp Link Preview --}}
-    <meta property="og:site_name" content="MGMP Informatika &amp; KKA SMK Kab. Mojokerto">
+    @php
+        $defaultOgImage = !empty($siteSettings['site_logo'])
+            ? asset('storage/' . $siteSettings['site_logo'])
+            : asset('favicon.svg');
+        $resolvedOgImage = trim($__env->yieldContent('og_image')) ?: $defaultOgImage;
+        $resolvedOgUrl = trim($__env->yieldContent('og_url')) ?: url()->current();
+        $resolvedOgTitle = trim($__env->yieldContent('og_title')) ?: ($siteSettings['site_name'] ?? 'MGMP Informatika & KKA SMK Kabupaten Mojokerto');
+        $resolvedOgDesc = trim($__env->yieldContent('og_description')) ?: ($siteSettings['site_tagline'] ?? 'Wadah kolaborasi, inovasi, informasi resmi, dan bank modul ajar Guru Informatika & KKA SMK Kabupaten Mojokerto.');
+    @endphp
+    <meta property="og:site_name" content="{{ $siteSettings['site_name'] ?? 'MGMP Informatika & KKA SMK Kab. Mojokerto' }}">
     <meta property="og:type" content="@yield('og_type', 'website')">
-    <meta property="og:title" content="@yield('og_title', 'MGMP Informatika & KKA SMK Kabupaten Mojokerto')">
-    <meta property="og:description" content="@yield('og_description', 'Wadah kolaborasi, inovasi, informasi resmi, dan bank modul ajar Guru Informatika & KKA SMK Kabupaten Mojokerto.')">
-    <meta property="og:image" content="@yield('og_image', !empty($siteSettings['site_logo']) ? asset('storage/' . $siteSettings['site_logo']) : asset('favicon.svg'))">
-    <meta property="og:url" content="@yield('og_url', url()->current())">
+    <meta property="og:title" content="{{ $resolvedOgTitle }}">
+    <meta property="og:description" content="{{ $resolvedOgDesc }}">
+    <meta property="og:image" content="{{ $resolvedOgImage }}">
+    <meta property="og:image:secure_url" content="{{ str_replace('http://', 'https://', $resolvedOgImage) }}">
+    <meta property="og:image:alt" content="{{ $resolvedOgTitle }}">
+    <meta property="og:url" content="{{ $resolvedOgUrl }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('og_title', 'MGMP Informatika & KKA SMK Kabupaten Mojokerto')">
-    <meta name="twitter:description" content="@yield('og_description', 'Wadah kolaborasi, inovasi, informasi resmi, dan bank modul ajar Guru Informatika & KKA SMK Kabupaten Mojokerto.')">
+    <meta name="twitter:title" content="{{ $resolvedOgTitle }}">
+    <meta name="twitter:description" content="{{ $resolvedOgDesc }}">
+    <meta name="twitter:image" content="{{ $resolvedOgImage }}">
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet">
