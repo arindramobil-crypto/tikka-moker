@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\Member\MemberCardController;
 use App\Http\Controllers\Member\MemberDashboardController;
 use App\Http\Controllers\Member\MemberResourceController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Panel\Admin\ManageUsersController;
 use App\Http\Controllers\Panel\Admin\SettingController;
 use App\Http\Controllers\Panel\PanelDashboardController;
 use App\Http\Controllers\Panel\PanelEventController;
+use App\Http\Controllers\Panel\PanelGalleryController;
 use App\Http\Controllers\Panel\PanelPostController;
 use App\Http\Controllers\Panel\ResourceModerationController;
 use App\Http\Controllers\Panel\UserVerificationController;
@@ -29,6 +31,7 @@ Route::get('/pengumuman', [PublicController::class, 'announcements'])->name('pen
 Route::get('/bank-modul', [PublicController::class, 'resources'])->name('bank-modul.index');
 Route::get('/agenda', [EventController::class, 'index'])->name('agenda.index');
 Route::get('/agenda/{slug}', [EventController::class, 'show'])->name('agenda.show');
+Route::get('/galeri', [GalleryController::class, 'index'])->name('galeri.index');
 Route::get('/verifikasi-kartu/{code}', [MemberCardController::class, 'verify'])->name('verifikasi-kartu');
 
 /*
@@ -129,6 +132,16 @@ Route::middleware(['auth', 'role:super_admin,pengurus'])
             Route::get('/{event}/peserta', [PanelEventController::class, 'attendees'])->name('peserta');
             Route::get('/{event}/peserta/export', [PanelEventController::class, 'exportAttendees'])->name('peserta.export');
             Route::delete('/{event}', [PanelEventController::class, 'destroy'])->name('destroy');
+        });
+
+        // Galeri kegiatan
+        Route::prefix('galeri')->name('galeri.')->group(function () {
+            Route::get('/', [PanelGalleryController::class, 'index'])->name('index');
+            Route::get('/create', [PanelGalleryController::class, 'create'])->name('create');
+            Route::post('/', [PanelGalleryController::class, 'store'])->name('store');
+            Route::get('/{gallery}/edit', [PanelGalleryController::class, 'edit'])->name('edit');
+            Route::put('/{gallery}', [PanelGalleryController::class, 'update'])->name('update');
+            Route::delete('/{gallery}', [PanelGalleryController::class, 'destroy'])->name('destroy');
         });
 
         /*
