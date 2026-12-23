@@ -147,7 +147,7 @@
                 </div>
             </header>
 
-            <main class="mobile-safe-pb flex-1 p-4 sm:p-6 lg:p-8">
+            <main class="mobile-safe-pb animate-page-in flex-1 p-4 sm:p-6 lg:p-8">
                 @yield('content')
             </main>
         </div>

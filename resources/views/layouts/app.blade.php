@@ -286,7 +286,7 @@
     </header>
 
     {{-- Konten Utama --}}
-    <main class="flex-1">
+    <main class="animate-page-in flex-1">
         @yield('content')
     </main>
 

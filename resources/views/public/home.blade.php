@@ -15,8 +15,8 @@
             >
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/90 via-blue-950/80 to-slate-900/70"></div>
         @endif
-        <div class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-cyan-500/15 blur-3xl"></div>
-        <div class="pointer-events-none absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-teal-500/15 blur-3xl"></div>
+        <div class="animate-float-slow pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-cyan-500/18 blur-3xl"></div>
+        <div class="animate-float-slow-alt pointer-events-none absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-teal-500/18 blur-3xl"></div>
 
         <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8 lg:py-26">
             <div class="max-w-3xl">
