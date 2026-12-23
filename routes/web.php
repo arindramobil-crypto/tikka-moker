@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\ForumController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\ManifestController;
 use App\Http\Controllers\Member\MemberCardController;
 use App\Http\Controllers\Member\MemberDashboardController;
 use App\Http\Controllers\Member\MemberResourceController;
@@ -37,47 +38,7 @@ Route::get('/galeri', [GalleryController::class, 'index'])->name('galeri.index')
 Route::get('/forum', [ForumController::class, 'index'])->name('forum.index');
 Route::get('/forum/{slug}', [ForumController::class, 'show'])->where('slug', '^(?!buat$).*')->name('forum.show');
 Route::get('/verifikasi-kartu/{code}', [MemberCardController::class, 'verify'])->name('verifikasi-kartu');
-
-Route::get('/manifest.webmanifest', function () {
-    $logo = null;
-    try {
-        $logo = \App\Models\Setting::where('key', 'site_logo')->value('value');
-    } catch (\Throwable) {
-        $logo = null;
-    }
-
-    if ($logo) {
-        $ext = strtolower(pathinfo($logo, PATHINFO_EXTENSION));
-        $mime = match ($ext) {
-            'jpg', 'jpeg' => 'image/jpeg',
-            'webp' => 'image/webp',
-            default => 'image/png',
-        };
-        $iconUrl = asset('storage/' . $logo);
-        $icons = [
-            ['src' => $iconUrl, 'sizes' => '192x192', 'type' => $mime, 'purpose' => 'any'],
-            ['src' => $iconUrl, 'sizes' => '512x512', 'type' => $mime, 'purpose' => 'any'],
-            ['src' => $iconUrl, 'sizes' => '512x512', 'type' => $mime, 'purpose' => 'maskable'],
-        ];
-    } else {
-        $icons = [
-            ['src' => asset('favicon.svg'), 'sizes' => 'any', 'type' => 'image/svg+xml', 'purpose' => 'any maskable'],
-        ];
-    }
-
-    return response()->json([
-        'name' => 'MGMP Informatika & KKA SMK Kab. Mojokerto',
-        'short_name' => 'MGMP TI-KKA',
-        'description' => 'Portal resmi Guru Informatika & KKA SMK Kabupaten Mojokerto.',
-        'start_url' => '/',
-        'scope' => '/',
-        'display' => 'standalone',
-        'background_color' => '#071636',
-        'theme_color' => '#071636',
-        'orientation' => 'portrait-primary',
-        'icons' => $icons,
-    ])->header('Content-Type', 'application/manifest+json; charset=UTF-8');
-})->name('manifest');
+Route::get('/manifest.webmanifest', [ManifestController::class, 'show'])->name('manifest');
 
 /*
 |--------------------------------------------------------------------------
