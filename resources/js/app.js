@@ -6,12 +6,11 @@ window.Alpine = Alpine;
 window.Chart = Chart;
 Alpine.start();
 
-// Lightweight scroll-reveal animation (great for mobile touch scrolling)
+// Crisp scroll-reveal animation for cards & sections (mobile & desktop)
 document.addEventListener('DOMContentLoaded', () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!('IntersectionObserver' in window)) return;
 
-    const targets = document.querySelectorAll('main section, main article');
+    const targets = document.querySelectorAll('main section, main article, main a.group');
     const vh = window.innerHeight || document.documentElement.clientHeight;
 
     const observer = new IntersectionObserver(
@@ -23,17 +22,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+        { threshold: 0.06, rootMargin: '0px 0px -16px 0px' }
     );
 
     targets.forEach((el, idx) => {
-        // Don't hide hero/first section or elements inside Alpine modals/sliders
-        if (el.closest('[x-show]') || el.closest('.kta-perspective')) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.top < vh * 0.92) return;
-
+        if (el.closest('[x-show]') || el.closest('.kta-perspective') || el.classList.contains('hero-animated-bg')) {
+            return;
+        }
         el.classList.add('reveal-item');
-        el.style.transitionDelay = `${Math.min((idx % 4) * 55, 165)}ms`;
-        observer.observe(el);
+        el.style.transitionDelay = `${Math.min((idx % 4) * 70, 210)}ms`;
+
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.95) {
+            requestAnimationFrame(() => el.classList.add('is-visible'));
+        } else {
+            observer.observe(el);
+        }
     });
 });

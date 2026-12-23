@@ -6,7 +6,7 @@
 
 @section('content')
     {{-- Hero Section --}}
-    <section class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">
+    <section class="hero-animated-bg relative overflow-hidden text-white">
         @if (!empty($siteSettings['hero_banner']))
             <img
                 src="{{ asset('storage/' . $siteSettings['hero_banner']) }}"
@@ -15,25 +15,25 @@
             >
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/90 via-blue-950/80 to-slate-900/70"></div>
         @endif
-        <div class="animate-float-slow pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-cyan-500/18 blur-3xl"></div>
-        <div class="animate-float-slow-alt pointer-events-none absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-teal-500/18 blur-3xl"></div>
+        <div class="animate-float-slow pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-cyan-400/25 blur-3xl"></div>
+        <div class="animate-float-slow-alt pointer-events-none absolute bottom-0 -left-24 h-72 w-72 rounded-full bg-teal-400/25 blur-3xl"></div>
 
         <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-22 lg:px-8 lg:py-26">
             <div class="max-w-3xl">
-                <span class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-cyan-300">
-                    <span class="h-2 w-2 rounded-full bg-teal-400"></span>
+                <span class="animate-hero-1 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-cyan-300">
+                    <span class="h-2 w-2 animate-ping rounded-full bg-teal-300"></span>
                     Portal Resmi SMK Kabupaten Mojokerto
                 </span>
 
-                <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+                <h1 class="animate-hero-2 mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
                     Kolaborasi Guru <span class="text-cyan-300">Informatika &amp; KKA</span> untuk Pembelajaran Masa Depan
                 </h1>
 
-                <p class="mt-5 max-w-2xl text-base leading-relaxed text-blue-100/85 sm:text-lg">
+                <p class="animate-hero-3 mt-5 max-w-2xl text-base leading-relaxed text-blue-100/85 sm:text-lg">
                     Wadah resmi berbagi perangkat ajar, modul koding &amp; kecerdasan artifisial (KKA), kisi-kisi asesmen, serta informasi kegiatan bagi seluruh guru Informatika SMK di Kabupaten Mojokerto.
                 </p>
 
-                <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div class="animate-hero-4 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <a
                         href="{{ route('bank-modul.index') }}"
                         class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-400 to-cyan-500 px-6 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:from-teal-300 hover:to-cyan-400"
