@@ -27,7 +27,7 @@ class MemberCardController extends Controller
         $user = Auth::user();
         $memberCode = self::formatMemberCode($user);
         $verifyUrl = route('verifikasi-kartu', ['code' => $memberCode]);
-        $layout = in_array($user->role, ['super_admin', 'pengurus'], true)
+        $layout = in_array($user->role, ['super_admin', 'pengurus', 'pembina'], true)
             ? 'layouts.panel'
             : 'layouts.member';
 

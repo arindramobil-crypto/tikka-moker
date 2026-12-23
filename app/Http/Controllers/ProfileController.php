@@ -18,7 +18,7 @@ class ProfileController extends Controller
     public function edit(): View
     {
         $user = Auth::user();
-        $layout = in_array($user->role, ['super_admin', 'pengurus'], true)
+        $layout = in_array($user->role, ['super_admin', 'pengurus', 'pembina'], true)
             ? 'layouts.panel'
             : 'layouts.member';
 

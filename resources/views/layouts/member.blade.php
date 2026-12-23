@@ -90,12 +90,16 @@
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     Bank Modul Publik
                 </a>
+                <a href="{{ route('forum.index') }}" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold transition {{ request()->routeIs('forum.*') ? 'bg-gradient-to-r from-blue-900 to-teal-700 text-white' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white' }}">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    Forum Diskusi
+                </a>
                 <a href="{{ route('profil.edit') }}" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold transition {{ request()->routeIs('profil.*') ? 'bg-gradient-to-r from-blue-900 to-teal-700 text-white' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white' }}">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                     Profil Saya
                 </a>
 
-                @if (in_array(auth()->user()->role, ['super_admin', 'pengurus'], true))
+                @if (in_array(auth()->user()->role, ['super_admin', 'pengurus', 'pembina'], true))
                     <div class="pt-4">
                         <a href="{{ route('panel.index') }}" class="flex min-h-[44px] items-center justify-center rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3 text-sm font-semibold text-cyan-300 hover:bg-cyan-500/20">
                             Buka Panel Pengurus

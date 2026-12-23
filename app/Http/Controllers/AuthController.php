@@ -161,7 +161,7 @@ class AuthController extends Controller
      */
     protected function redirectByRole(User $user, bool $useIntended = false): RedirectResponse
     {
-        $target = in_array($user->role, ['super_admin', 'pengurus'], true)
+        $target = in_array($user->role, ['super_admin', 'pengurus', 'pembina'], true)
             ? route('panel.index')
             : route('dashboard');
 

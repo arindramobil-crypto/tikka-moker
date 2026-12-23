@@ -128,7 +128,7 @@ class EventController extends Controller
     public function printCertificate(EventAttendance $attendance): View
     {
         $user = Auth::user();
-        $isManager = in_array($user->role, ['super_admin', 'pengurus'], true);
+        $isManager = in_array($user->role, ['super_admin', 'pengurus', 'pembina'], true);
 
         abort_if($attendance->user_id !== $user->id && ! $isManager, 403, 'Anda hanya dapat mencetak sertifikat milik Anda sendiri.');
 

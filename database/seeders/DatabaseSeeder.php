@@ -43,6 +43,17 @@ class DatabaseSeeder extends Seeder
             'status' => 'active',
         ]);
 
+        User::create([
+            'name' => 'Dr. H. Hendra Wijaya, M.Pd.',
+            'email' => 'pembina@tikka-moker.org',
+            'email_verified_at' => now(),
+            'password' => Hash::make('password'),
+            'school_name' => 'Cabang Dinas Pendidikan Kab. Mojokerto',
+            'nip' => '197204101998031001',
+            'role' => 'pembina',
+            'status' => 'active',
+        ]);
+
         $anggotaAktif = User::create([
             'name' => 'Siti Rahmawati, S.Kom.',
             'email' => 'anggota@tikka-moker.org',

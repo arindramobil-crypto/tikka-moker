@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\ForumController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\Member\MemberCardController;
 use App\Http\Controllers\Member\MemberDashboardController;
@@ -33,6 +34,8 @@ Route::get('/bank-modul', [PublicController::class, 'resources'])->name('bank-mo
 Route::get('/agenda', [EventController::class, 'index'])->name('agenda.index');
 Route::get('/agenda/{slug}', [EventController::class, 'show'])->name('agenda.show');
 Route::get('/galeri', [GalleryController::class, 'index'])->name('galeri.index');
+Route::get('/forum', [ForumController::class, 'index'])->name('forum.index');
+Route::get('/forum/{slug}', [ForumController::class, 'show'])->where('slug', '^(?!buat$).*')->name('forum.show');
 Route::get('/verifikasi-kartu/{code}', [MemberCardController::class, 'verify'])->name('verifikasi-kartu');
 
 /*
@@ -56,9 +59,18 @@ Route::post('/logout', [AuthController::class, 'logout'])
 | Area Anggota (super_admin, pengurus, anggota)
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'role:super_admin,pengurus,anggota'])->group(function () {
+Route::middleware(['auth', 'role:super_admin,pengurus,pembina,anggota'])->group(function () {
     Route::get('/dashboard', [MemberDashboardController::class, 'index'])->name('dashboard');
     Route::get('/kartu-anggota', [MemberCardController::class, 'show'])->name('kartu-anggota.index');
+
+    Route::get('/forum/buat', [ForumController::class, 'create'])->name('forum.create');
+    Route::post('/forum', [ForumController::class, 'store'])->name('forum.store');
+    Route::post('/forum/{topic}/balas', [ForumController::class, 'reply'])->name('forum.reply');
+    Route::patch('/forum/{topic}/terjawab', [ForumController::class, 'toggleSolved'])->name('forum.solved');
+    Route::patch('/forum/{topic}/pin', [ForumController::class, 'togglePin'])->name('forum.pin');
+    Route::patch('/forum/{topic}/jawaban-terbaik/{reply}', [ForumController::class, 'markBestAnswer'])->name('forum.best-answer');
+    Route::delete('/forum/{topic}', [ForumController::class, 'destroy'])->name('forum.destroy');
+    Route::delete('/forum/{topic}/balas/{reply}', [ForumController::class, 'destroyReply'])->name('forum.reply.destroy');
 
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profil.edit');
     Route::put('/profil', [ProfileController::class, 'updateProfile'])->name('profil.update');
@@ -83,7 +95,7 @@ Route::middleware(['auth', 'role:super_admin,pengurus,anggota'])->group(function
 | Area Pengurus Inti (super_admin, pengurus)
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'role:super_admin,pengurus'])
+Route::middleware(['auth', 'role:super_admin,pengurus,pembina'])
     ->prefix('panel')
     ->name('panel.')
     ->group(function () {

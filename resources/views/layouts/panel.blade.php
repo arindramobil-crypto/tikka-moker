@@ -160,6 +160,12 @@
                         </a>
                     </li>
                     <li>
+                        <a href="{{ route('forum.index') }}" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold transition {{ request()->routeIs('forum.*') ? 'bg-gradient-to-r from-blue-900 to-teal-700 text-white' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white' }}">
+                            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            Forum Diskusi
+                        </a>
+                    </li>
+                    <li>
                         <a href="{{ route('profil.edit') }}" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-semibold transition {{ request()->routeIs('profil.*') ? 'bg-gradient-to-r from-blue-900 to-teal-700 text-white' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white' }}">
                             <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                             Profil Saya
@@ -237,7 +243,11 @@
                     <div class="hidden text-right sm:block">
                         <p class="text-sm font-semibold text-slate-900">{{ auth()->user()->name }}</p>
                         <p class="text-xs font-medium text-teal-700">
-                            {{ auth()->user()->role === 'super_admin' ? 'Super Admin' : 'Pengurus MGMP' }}
+                            {{ match (auth()->user()->role) {
+                                'super_admin' => 'Super Admin',
+                                'pembina' => 'Pembina MGMP',
+                                default => 'Pengurus MGMP',
+                            } }}
                         </p>
                     </div>
                     @if (auth()->user()->avatar)

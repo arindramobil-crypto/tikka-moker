@@ -115,16 +115,22 @@
                     >
                         Galeri
                     </a>
+                    <a
+                        href="{{ route('forum.index') }}"
+                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('forum.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                    >
+                        Forum
+                    </a>
                 </nav>
 
                 {{-- Tombol Auth Desktop --}}
                 <div class="hidden items-center gap-2.5 lg:flex">
                     @auth
                         @php
-                            $panelRoute = in_array(auth()->user()->role, ['super_admin', 'pengurus'], true)
+                            $panelRoute = in_array(auth()->user()->role, ['super_admin', 'pengurus', 'pembina'], true)
                                 ? route('panel.index')
                                 : route('dashboard');
-                            $panelLabel = in_array(auth()->user()->role, ['super_admin', 'pengurus'], true)
+                            $panelLabel = in_array(auth()->user()->role, ['super_admin', 'pengurus', 'pembina'], true)
                                 ? 'Panel Pengurus'
                                 : 'Dashboard';
                         @endphp
@@ -236,6 +242,12 @@
                 >
                     Galeri Kegiatan
                 </a>
+                <a
+                    href="{{ route('forum.index') }}"
+                    class="flex min-h-[44px] items-center rounded-xl px-4 text-sm font-semibold {{ request()->routeIs('forum.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-700 hover:bg-slate-100' }}"
+                >
+                    Forum Diskusi
+                </a>
 
                 <div class="mt-3 grid grid-cols-1 gap-2.5 border-t border-slate-100 pt-3 sm:grid-cols-2">
                     @auth
@@ -337,6 +349,7 @@
                         <li><a href="{{ route('bank-modul.index') }}" class="text-slate-400 transition hover:text-cyan-300">Bank Modul Ajar</a></li>
                         <li><a href="{{ route('agenda.index') }}" class="text-slate-400 transition hover:text-cyan-300">Agenda Kegiatan</a></li>
                         <li><a href="{{ route('galeri.index') }}" class="text-slate-400 transition hover:text-cyan-300">Galeri Kegiatan</a></li>
+                        <li><a href="{{ route('forum.index') }}" class="text-slate-400 transition hover:text-cyan-300">Forum Diskusi</a></li>
                     </ul>
                 </div>
 

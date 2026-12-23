@@ -24,7 +24,7 @@ class ManageUsersController extends Controller
         $roleFilter = (string) $request->query('role', 'all');
         $statusFilter = (string) $request->query('status', 'active');
 
-        if (! in_array($roleFilter, ['all', 'super_admin', 'pengurus', 'anggota'], true)) {
+        if (! in_array($roleFilter, ['all', 'super_admin', 'pembina', 'pengurus', 'anggota'], true)) {
             $roleFilter = 'all';
         }
         if (! in_array($statusFilter, ['active', 'pending', 'rejected', 'all'], true)) {
@@ -32,7 +32,7 @@ class ManageUsersController extends Controller
         }
 
         $users = $this->filteredQuery($search, $roleFilter, $statusFilter)
-            ->orderByRaw("CASE role WHEN 'super_admin' THEN 1 WHEN 'pengurus' THEN 2 ELSE 3 END")
+            ->orderByRaw("CASE role WHEN 'super_admin' THEN 1 WHEN 'pembina' THEN 2 WHEN 'pengurus' THEN 3 ELSE 4 END")
             ->orderBy('name')
             ->paginate(15)
             ->withQueryString();
@@ -59,7 +59,7 @@ class ManageUsersController extends Controller
         $roleFilter = (string) $request->query('role', 'all');
         $statusFilter = (string) $request->query('status', 'active');
 
-        if (! in_array($roleFilter, ['all', 'super_admin', 'pengurus', 'anggota'], true)) {
+        if (! in_array($roleFilter, ['all', 'super_admin', 'pembina', 'pengurus', 'anggota'], true)) {
             $roleFilter = 'all';
         }
         if (! in_array($statusFilter, ['active', 'pending', 'rejected', 'all'], true)) {
@@ -67,7 +67,7 @@ class ManageUsersController extends Controller
         }
 
         $users = $this->filteredQuery($search, $roleFilter, $statusFilter)
-            ->orderByRaw("CASE role WHEN 'super_admin' THEN 1 WHEN 'pengurus' THEN 2 ELSE 3 END")
+            ->orderByRaw("CASE role WHEN 'super_admin' THEN 1 WHEN 'pembina' THEN 2 WHEN 'pengurus' THEN 3 ELSE 4 END")
             ->orderBy('name')
             ->get();
 
@@ -117,7 +117,7 @@ class ManageUsersController extends Controller
         }
 
         $validated = $request->validate([
-            'role' => ['required', 'in:pengurus,anggota'],
+            'role' => ['required', 'in:pembina,pengurus,anggota'],
         ]);
 
         $newRole = $validated['role'];
@@ -127,9 +127,7 @@ class ManageUsersController extends Controller
 
         $user->update(['role' => $newRole]);
 
-        $actionText = $newRole === 'pengurus'
-            ? "Menaikkan peran {$user->name} menjadi pengurus."
-            : "Menurunkan peran {$user->name} menjadi anggota.";
+        $actionText = "Mengubah peran {$user->name} menjadi " . ucfirst($newRole) . '.';
 
         ActivityLog::create([
             'user_id' => Auth::id(),

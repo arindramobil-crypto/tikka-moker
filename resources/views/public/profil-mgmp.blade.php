@@ -158,7 +158,7 @@
             <section>
                 <div class="mb-6">
                     <p class="text-xs font-bold tracking-widest text-teal-700 uppercase">Struktur Pengelola</p>
-                    <h2 class="mt-1 text-2xl font-extrabold text-slate-900">5. Pengurus Inti</h2>
+                    <h2 class="mt-1 text-2xl font-extrabold text-slate-900">5. Pembina &amp; Pengurus Inti</h2>
                 </div>
 
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -172,8 +172,16 @@
                                 </div>
                             @endif
                             <div class="min-w-0">
-                                <span class="inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase {{ $manager->role === 'super_admin' ? 'bg-amber-100 text-amber-800' : 'bg-teal-50 text-teal-700' }}">
-                                    {{ $manager->role === 'super_admin' ? 'Admin / Koordinator' : 'Pengurus Inti' }}
+                                <span class="inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase {{ match ($manager->role) {
+                                    'pembina' => 'bg-violet-100 text-violet-800',
+                                    'super_admin' => 'bg-amber-100 text-amber-800',
+                                    default => 'bg-teal-50 text-teal-700',
+                                } }}">
+                                    {{ match ($manager->role) {
+                                        'pembina' => 'Pembina MGMP',
+                                        'super_admin' => 'Admin / Koordinator',
+                                        default => 'Pengurus Inti',
+                                    } }}
                                 </span>
                                 <h3 class="mt-1 truncate text-sm font-bold text-slate-900">{{ $manager->name }}</h3>
                                 <p class="truncate text-xs text-slate-500">{{ $manager->school_name ?: 'SMK Kabupaten Mojokerto' }}</p>

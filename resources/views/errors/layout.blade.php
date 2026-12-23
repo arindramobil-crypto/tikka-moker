@@ -45,7 +45,7 @@
                 </a>
                 @auth
                     @php
-                        $dashUrl = in_array(auth()->user()->role, ['super_admin', 'pengurus'], true) ? url('/panel') : url('/dashboard');
+                        $dashUrl = in_array(auth()->user()->role, ['super_admin', 'pengurus', 'pembina'], true) ? url('/panel') : url('/dashboard');
                     @endphp
                     <a
                         href="{{ $dashUrl }}"

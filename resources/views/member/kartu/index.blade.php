@@ -130,11 +130,13 @@
     @php
         $roleLabel = match ($user->role) {
             'super_admin' => 'SUPER ADMIN',
+            'pembina' => 'PEMBINA MGMP',
             'pengurus' => 'PENGURUS INTI',
             default => 'ANGGOTA AKTIF',
         };
         $rolePill = match ($user->role) {
             'super_admin' => 'bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 shadow-sm',
+            'pembina' => 'bg-gradient-to-r from-violet-300 to-amber-200 text-slate-950 shadow-sm',
             'pengurus' => 'bg-gradient-to-r from-teal-300 to-cyan-200 text-slate-950 shadow-sm',
             default => 'bg-white/20 text-white ring-1 ring-white/40 backdrop-blur',
         };

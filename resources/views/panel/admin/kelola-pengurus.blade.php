@@ -31,6 +31,7 @@
             <select name="role" class="min-h-[44px] block w-full rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none">
                 <option value="all" {{ $roleFilter === 'all' ? 'selected' : '' }}>Semua Peran</option>
                 <option value="super_admin" {{ $roleFilter === 'super_admin' ? 'selected' : '' }}>Super Admin</option>
+                <option value="pembina" {{ $roleFilter === 'pembina' ? 'selected' : '' }}>Pembina</option>
                 <option value="pengurus" {{ $roleFilter === 'pengurus' ? 'selected' : '' }}>Pengurus</option>
                 <option value="anggota" {{ $roleFilter === 'anggota' ? 'selected' : '' }}>Anggota</option>
             </select>
@@ -82,6 +83,7 @@
                             $isSelf = $user->id === auth()->id();
                             $badge = match ($user->role) {
                                 'super_admin' => 'bg-blue-900 text-white',
+                                'pembina' => 'bg-violet-100 text-violet-800',
                                 'pengurus' => 'bg-teal-50 text-teal-700',
                                 default => 'bg-slate-100 text-slate-700',
                             };
@@ -104,22 +106,17 @@
                             </td>
                             <td class="px-5 py-4">
                                 <div class="flex items-center justify-end gap-2">
-                                    @if ($user->role === 'anggota')
-                                        <form method="POST" action="{{ route('panel.admin.kelola-pengurus.role', $user) }}">
+                                    @if (! $isSelf && $user->role !== 'super_admin')
+                                        <form method="POST" action="{{ route('panel.admin.kelola-pengurus.role', $user) }}" class="inline-flex items-center gap-1.5">
                                             @csrf
                                             @method('PATCH')
-                                            <input type="hidden" name="role" value="pengurus">
+                                            <select name="role" class="min-h-[38px] rounded-xl border border-slate-300 bg-white px-2.5 text-xs font-semibold text-slate-700 focus:border-teal-500 focus:outline-none">
+                                                <option value="anggota" {{ $user->role === 'anggota' ? 'selected' : '' }}>Anggota</option>
+                                                <option value="pengurus" {{ $user->role === 'pengurus' ? 'selected' : '' }}>Pengurus</option>
+                                                <option value="pembina" {{ $user->role === 'pembina' ? 'selected' : '' }}>Pembina</option>
+                                            </select>
                                             <button type="submit" class="inline-flex min-h-[38px] cursor-pointer items-center rounded-xl bg-teal-600 px-3 text-xs font-semibold text-white hover:bg-teal-700">
-                                                Jadikan Pengurus
-                                            </button>
-                                        </form>
-                                    @elseif ($user->role === 'pengurus')
-                                        <form method="POST" action="{{ route('panel.admin.kelola-pengurus.role', $user) }}">
-                                            @csrf
-                                            @method('PATCH')
-                                            <input type="hidden" name="role" value="anggota">
-                                            <button type="submit" class="inline-flex min-h-[38px] cursor-pointer items-center rounded-xl border border-slate-300 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100">
-                                                Turunkan ke Anggota
+                                                Simpan
                                             </button>
                                         </form>
                                     @endif
@@ -151,6 +148,7 @@
                 $isSelf = $user->id === auth()->id();
                 $badge = match ($user->role) {
                     'super_admin' => 'bg-blue-900 text-white',
+                    'pembina' => 'bg-violet-100 text-violet-800',
                     'pengurus' => 'bg-teal-50 text-teal-700',
                     default => 'bg-slate-100 text-slate-700',
                 };
@@ -167,27 +165,20 @@
                 </div>
                 <p class="mt-2 text-xs text-slate-600">{{ $user->school_name ?: '-' }}</p>
 
-                @if (! $isSelf)
-                    <div class="mt-4 grid grid-cols-1 gap-2">
-                        @if ($user->role === 'anggota')
-                            <form method="POST" action="{{ route('panel.admin.kelola-pengurus.role', $user) }}">
-                                @csrf
-                                @method('PATCH')
-                                <input type="hidden" name="role" value="pengurus">
-                                <button type="submit" class="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-xl bg-teal-600 text-sm font-semibold text-white">
-                                    Jadikan Pengurus
-                                </button>
-                            </form>
-                        @elseif ($user->role === 'pengurus')
-                            <form method="POST" action="{{ route('panel.admin.kelola-pengurus.role', $user) }}">
-                                @csrf
-                                @method('PATCH')
-                                <input type="hidden" name="role" value="anggota">
-                                <button type="submit" class="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-xl border border-slate-300 text-sm font-semibold text-slate-700">
-                                    Turunkan ke Anggota
-                                </button>
-                            </form>
-                        @endif
+                @if (! $isSelf && $user->role !== 'super_admin')
+                    <div class="mt-4 space-y-2">
+                        <form method="POST" action="{{ route('panel.admin.kelola-pengurus.role', $user) }}" class="flex gap-2">
+                            @csrf
+                            @method('PATCH')
+                            <select name="role" class="min-h-[44px] flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3 text-sm font-semibold text-slate-700">
+                                <option value="anggota" {{ $user->role === 'anggota' ? 'selected' : '' }}>Anggota</option>
+                                <option value="pengurus" {{ $user->role === 'pengurus' ? 'selected' : '' }}>Pengurus</option>
+                                <option value="pembina" {{ $user->role === 'pembina' ? 'selected' : '' }}>Pembina</option>
+                            </select>
+                            <button type="submit" class="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-xl bg-teal-600 px-4 text-sm font-semibold text-white">
+                                Simpan
+                            </button>
+                        </form>
                         <form method="POST" action="{{ route('panel.admin.kelola-pengurus.destroy', $user) }}" onsubmit="return confirm('Hapus akun {{ addslashes($user->name) }} secara permanen?')">
                             @csrf
                             @method('DELETE')
