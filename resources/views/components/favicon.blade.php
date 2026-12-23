@@ -1,15 +1,21 @@
 @php
-    $faviconUrl = !empty($siteSettings['site_logo'])
+    $hasLogo = !empty($siteSettings['site_logo']);
+    $faviconUrl = $hasLogo
         ? asset('storage/' . $siteSettings['site_logo'])
         : asset('favicon.svg');
-    $faviconType = !empty($siteSettings['site_logo'])
-        ? null
-        : 'image/svg+xml';
+    $faviconExt = $hasLogo ? strtolower(pathinfo($siteSettings['site_logo'], PATHINFO_EXTENSION)) : 'svg';
+    $faviconType = match ($faviconExt) {
+        'png' => 'image/png',
+        'jpg', 'jpeg' => 'image/jpeg',
+        'webp' => 'image/webp',
+        default => 'image/svg+xml',
+    };
+    $manifestVer = $hasLogo ? substr(md5($siteSettings['site_logo']), 0, 8) : '1';
 @endphp
-<link rel="icon" @if($faviconType) type="{{ $faviconType }}" @endif href="{{ $faviconUrl }}">
+<link rel="icon" type="{{ $faviconType }}" href="{{ $faviconUrl }}">
 <link rel="shortcut icon" href="{{ $faviconUrl }}">
 <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
-<link rel="manifest" href="{{ asset('manifest.json') }}">
+<link rel="manifest" href="{{ route('manifest', ['v' => $manifestVer]) }}">
 <meta name="theme-color" content="#071636">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
