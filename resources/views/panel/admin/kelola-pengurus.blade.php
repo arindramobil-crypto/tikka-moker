@@ -106,6 +106,11 @@
                             </td>
                             <td class="px-5 py-4">
                                 <div class="flex items-center justify-end gap-2">
+                                    @if ($user->status === 'active')
+                                        <a href="{{ route('panel.anggota.kartu', $user) }}" class="inline-flex min-h-[38px] items-center gap-1 rounded-xl bg-blue-50 px-3 text-xs font-semibold text-blue-900 hover:bg-blue-100">
+                                            Kartu
+                                        </a>
+                                    @endif
                                     @if (! $isSelf && $user->role !== 'super_admin')
                                         <form method="POST" action="{{ route('panel.admin.kelola-pengurus.role', $user) }}" class="inline-flex items-center gap-1.5">
                                             @csrf
@@ -164,6 +169,12 @@
                     </span>
                 </div>
                 <p class="mt-2 text-xs text-slate-600">{{ $user->school_name ?: '-' }}</p>
+
+                @if ($user->status === 'active')
+                    <a href="{{ route('panel.anggota.kartu', $user) }}" class="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-blue-50 text-sm font-semibold text-blue-900 hover:bg-blue-100">
+                        Lihat Kartu Anggota
+                    </a>
+                @endif
 
                 @if (! $isSelf && $user->role !== 'super_admin')
                     <div class="mt-4 space-y-2">

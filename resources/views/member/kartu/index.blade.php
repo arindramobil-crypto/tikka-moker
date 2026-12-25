@@ -146,6 +146,17 @@
     @endphp
 
     <div x-data="{ flipped: false, showBoth: false }" class="mx-auto max-w-6xl">
+        @if (!empty($isPreviewMode))
+            <div class="no-print mb-4 flex flex-wrap items-center justify-between gap-3">
+                <a href="{{ route('panel.anggota.index') }}" class="inline-flex min-h-[42px] items-center gap-1.5 text-sm font-semibold text-blue-900 hover:text-teal-700">
+                    &larr; Kembali ke Data Anggota
+                </a>
+                <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-900">
+                    Mode Pemeriksaan Admin: <strong>{{ $user->name }}</strong>
+                </span>
+            </div>
+        @endif
+
         {{-- Header & Kontrol --}}
         <div class="no-print mb-6 flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:flex-row sm:items-center">
             <div>

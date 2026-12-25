@@ -11,6 +11,7 @@ use App\Http\Controllers\Member\MemberResourceController;
 use App\Http\Controllers\Panel\Admin\ActivityLogController;
 use App\Http\Controllers\Panel\Admin\ManageUsersController;
 use App\Http\Controllers\Panel\Admin\SettingController;
+use App\Http\Controllers\Panel\MemberDirectoryController;
 use App\Http\Controllers\Panel\PanelDashboardController;
 use App\Http\Controllers\Panel\PanelEventController;
 use App\Http\Controllers\Panel\PanelGalleryController;
@@ -102,6 +103,10 @@ Route::middleware(['auth', 'role:super_admin,pengurus,pembina'])
     ->name('panel.')
     ->group(function () {
         Route::get('/', [PanelDashboardController::class, 'index'])->name('index');
+
+        // Data anggota & lihat kartu anggota aktif (pengurus, pembina, super_admin)
+        Route::get('/anggota', [MemberDirectoryController::class, 'index'])->name('anggota.index');
+        Route::get('/anggota/{user}/kartu', [MemberDirectoryController::class, 'showCard'])->name('anggota.kartu');
 
         // Verifikasi user
         Route::get('/verifikasi-user', [UserVerificationController::class, 'index'])->name('verifikasi-user.index');
