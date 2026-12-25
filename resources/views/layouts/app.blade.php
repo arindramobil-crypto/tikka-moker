@@ -421,5 +421,6 @@
     </footer>
 
     <x-bottom-nav-public />
+    <x-pwa-install />
 </body>
 </html>

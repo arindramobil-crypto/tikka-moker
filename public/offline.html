@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071636">
+    <title>Sedang Offline — MGMP Informatika &amp; KKA</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #020617 0%, #0f172a 45%, #172554 75%, #0f766e 100%);
+            color: #ffffff;
+            text-align: center;
+        }
+        .card {
+            max-width: 420px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 24px;
+            padding: 36px 28px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+        .icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 18px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #2dd4bf, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #020617;
+        }
+        .brand {
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #67e8f9;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        h1 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+        p { font-size: 14px; line-height: 1.6; color: #cbd5e1; margin-bottom: 24px; }
+        button {
+            min-height: 46px;
+            padding: 0 28px;
+            border: 0;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #2dd4bf, #06b6d4);
+            color: #020617;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+                <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+                <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+                <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+                <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+            </svg>
+        </div>
+        <div class="brand">MGMP Informatika &amp; KKA SMK Kab. Mojokerto</div>
+        <h1>Tidak Ada Koneksi Internet</h1>
+        <p>Pastikan koneksi internet atau Wi-Fi HP Anda aktif, lalu coba muat ulang halaman ini.</p>
+        <button onclick="window.location.reload()">Coba Muat Ulang</button>
+    </div>
+</body>
+</html>
