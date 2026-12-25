@@ -153,41 +153,142 @@
             </div>
         </section>
 
-        {{-- 5. Pengurus Inti --}}
-        @if ($managers->isNotEmpty())
-            <section>
-                <div class="mb-6">
-                    <p class="text-xs font-bold tracking-widest text-teal-700 uppercase">Struktur Pengelola</p>
-                    <h2 class="mt-1 text-2xl font-extrabold text-slate-900">5. Pembina &amp; Pengurus Inti</h2>
+        {{-- 5. Pembina, Pengurus & Semua Anggota (Slider Responsif) --}}
+        @if ($members->isNotEmpty())
+            @php
+                $memberCount = $members->count();
+                $pembinaCount = $members->where('role', 'pembina')->count();
+                $pengurusCount = $members->whereIn('role', ['super_admin', 'pengurus'])->count();
+                $anggotaCount = $members->where('role', 'anggota')->count();
+            @endphp
+            <section
+                x-data="{
+                    filter: 'all',
+                    paused: false,
+                    timer: null,
+                    init() {
+                        if ({{ $memberCount }} > 3) {
+                            this.timer = setInterval(() => {
+                                if (!this.paused) this.slideNext(true);
+                            }, 4000);
+                        }
+                    },
+                    setFilter(role) {
+                        this.filter = role;
+                        this.$nextTick(() => {
+                            if (this.$refs.track) this.$refs.track.scrollTo({ left: 0, behavior: 'smooth' });
+                        });
+                    },
+                    slidePrev() {
+                        const track = this.$refs.track;
+                        if (!track) return;
+                        track.scrollBy({ left: -Math.max(track.clientWidth * 0.8, 300), behavior: 'smooth' });
+                    },
+                    slideNext(loop = false) {
+                        const track = this.$refs.track;
+                        if (!track) return;
+                        const maxScroll = track.scrollWidth - track.clientWidth;
+                        if (loop && track.scrollLeft >= maxScroll - 8) {
+                            track.scrollTo({ left: 0, behavior: 'smooth' });
+                        } else {
+                            track.scrollBy({ left: Math.max(track.clientWidth * 0.8, 300), behavior: 'smooth' });
+                        }
+                    },
+                    matches(role) {
+                        if (this.filter === 'all') return true;
+                        if (this.filter === 'pengurus') return role === 'super_admin' || role === 'pengurus';
+                        return role === this.filter;
+                    },
+                }"
+                @mouseenter="paused = true"
+                @mouseleave="paused = false"
+                @touchstart.passive="paused = true"
+            >
+                <div class="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                    <div>
+                        <p class="text-xs font-bold tracking-widest text-teal-700 uppercase">Struktur &amp; Komunitas</p>
+                        <h2 class="mt-1 text-2xl font-extrabold text-slate-900">5. Pembina, Pengurus &amp; Anggota</h2>
+                        <p class="mt-1 text-xs text-slate-500">Geser ke samping atau gunakan tombol panah untuk melihat seluruh {{ $memberCount }} anggota aktif.</p>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button
+                            type="button"
+                            @click="slidePrev()"
+                            aria-label="Geser kiri"
+                            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-xs transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-700 active:scale-95"
+                        >
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"></path></svg>
+                        </button>
+                        <button
+                            type="button"
+                            @click="slideNext(false)"
+                            aria-label="Geser kanan"
+                            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-xs transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-700 active:scale-95"
+                        >
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"></path></svg>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($managers as $manager)
-                        <div class="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-                            @if ($manager->avatar)
-                                <img src="{{ asset('storage/' . $manager->avatar) }}" alt="{{ $manager->name }}" class="h-14 w-14 shrink-0 rounded-2xl border border-slate-200 object-cover">
-                            @else
-                                <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-900 to-teal-600 text-xl font-extrabold text-white">
-                                    {{ strtoupper(substr($manager->name, 0, 1)) }}
+                {{-- Filter Peran Ringkas --}}
+                <div class="mb-4 flex flex-wrap gap-2">
+                    <button type="button" @click="setFilter('all')" :class="filter === 'all' ? 'bg-blue-900 text-white shadow-xs' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'" class="inline-flex min-h-[38px] cursor-pointer items-center rounded-xl px-3.5 text-xs font-bold transition">
+                        Semua ({{ $memberCount }})
+                    </button>
+                    @if ($pembinaCount > 0)
+                        <button type="button" @click="setFilter('pembina')" :class="filter === 'pembina' ? 'bg-violet-700 text-white shadow-xs' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'" class="inline-flex min-h-[38px] cursor-pointer items-center rounded-xl px-3.5 text-xs font-bold transition">
+                            Pembina ({{ $pembinaCount }})
+                        </button>
+                    @endif
+                    <button type="button" @click="setFilter('pengurus')" :class="filter === 'pengurus' ? 'bg-teal-600 text-white shadow-xs' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'" class="inline-flex min-h-[38px] cursor-pointer items-center rounded-xl px-3.5 text-xs font-bold transition">
+                        Pengurus ({{ $pengurusCount }})
+                    </button>
+                    <button type="button" @click="setFilter('anggota')" :class="filter === 'anggota' ? 'bg-blue-700 text-white shadow-xs' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'" class="inline-flex min-h-[38px] cursor-pointer items-center rounded-xl px-3.5 text-xs font-bold transition">
+                        Anggota ({{ $anggotaCount }})
+                    </button>
+                </div>
+
+                {{-- Slider Track Horizontal (Tidak Memanjangkan / Melebarkan Halaman) --}}
+                <div class="relative overflow-hidden">
+                    <div
+                        x-ref="track"
+                        class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 scroll-smooth"
+                        style="scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent;"
+                    >
+                        @foreach ($members as $member)
+                            <div
+                                x-show="matches('{{ $member->role }}')"
+                                x-transition
+                                class="flex w-[275px] shrink-0 snap-start items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-teal-300 hover:shadow-md sm:w-[300px]"
+                            >
+                                @if ($member->avatar)
+                                    <img src="{{ asset('storage/' . $member->avatar) }}" alt="{{ $member->name }}" loading="lazy" class="h-14 w-14 shrink-0 rounded-2xl border border-slate-200 object-cover">
+                                @else
+                                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-900 to-teal-600 text-xl font-extrabold text-white">
+                                        {{ strtoupper(substr($member->name, 0, 1)) }}
+                                    </div>
+                                @endif
+                                <div class="min-w-0">
+                                    <span class="inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase {{ match ($member->role) {
+                                        'pembina' => 'bg-violet-100 text-violet-800',
+                                        'super_admin' => 'bg-amber-100 text-amber-800',
+                                        'pengurus' => 'bg-teal-50 text-teal-700',
+                                        default => 'bg-blue-50 text-blue-800',
+                                    } }}">
+                                        {{ match ($member->role) {
+                                            'pembina' => 'Pembina MGMP',
+                                            'super_admin' => 'Admin / Koordinator',
+                                            'pengurus' => 'Pengurus Inti',
+                                            default => 'Anggota Aktif',
+                                        } }}
+                                    </span>
+                                    <h3 class="mt-1 truncate text-sm font-bold text-slate-900">{{ $member->name }}</h3>
+                                    <p class="truncate text-xs text-slate-500">{{ $member->school_name ?: 'SMK Kabupaten Mojokerto' }}</p>
                                 </div>
-                            @endif
-                            <div class="min-w-0">
-                                <span class="inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase {{ match ($manager->role) {
-                                    'pembina' => 'bg-violet-100 text-violet-800',
-                                    'super_admin' => 'bg-amber-100 text-amber-800',
-                                    default => 'bg-teal-50 text-teal-700',
-                                } }}">
-                                    {{ match ($manager->role) {
-                                        'pembina' => 'Pembina MGMP',
-                                        'super_admin' => 'Admin / Koordinator',
-                                        default => 'Pengurus Inti',
-                                    } }}
-                                </span>
-                                <h3 class="mt-1 truncate text-sm font-bold text-slate-900">{{ $manager->name }}</h3>
-                                <p class="truncate text-xs text-slate-500">{{ $manager->school_name ?: 'SMK Kabupaten Mojokerto' }}</p>
                             </div>
-                        </div>
-                    @endforeach
+                        @endforeach
+                    </div>
                 </div>
             </section>
         @endif

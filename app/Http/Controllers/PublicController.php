@@ -216,15 +216,14 @@ class PublicController extends Controller
             ];
         });
 
-        $managers = User::whereIn('role', ['pembina', 'super_admin', 'pengurus'])
-            ->where('status', 'active')
-            ->orderByRaw("CASE role WHEN 'pembina' THEN 1 WHEN 'super_admin' THEN 2 ELSE 3 END")
+        $members = User::where('status', 'active')
+            ->orderByRaw("CASE role WHEN 'pembina' THEN 1 WHEN 'super_admin' THEN 2 WHEN 'pengurus' THEN 3 ELSE 4 END")
             ->orderBy('name')
             ->get();
 
         return view('public.profil-mgmp', [
             'stats' => $stats,
-            'managers' => $managers,
+            'members' => $members,
         ]);
     }
 }

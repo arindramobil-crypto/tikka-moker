@@ -72,7 +72,7 @@
                 </a>
 
                 {{-- Menu Desktop --}}
-                <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi Utama">
+                <nav class="hidden items-center gap-0.5 whitespace-nowrap lg:flex" aria-label="Navigasi Utama">
                     <a
                         href="{{ route('home') }}"
                         class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('home') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
@@ -124,7 +124,7 @@
                 </nav>
 
                 {{-- Tombol Auth Desktop --}}
-                <div class="hidden items-center gap-2.5 lg:flex">
+                <div class="hidden shrink-0 items-center gap-2 whitespace-nowrap lg:flex">
                     @auth
                         @php
                             $panelRoute = in_array(auth()->user()->role, ['super_admin', 'pengurus', 'pembina'], true)
