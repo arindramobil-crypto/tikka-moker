@@ -10,6 +10,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -159,6 +161,46 @@ class ManageUsersController extends Controller
         Cache::forget('public.home.stats');
 
         return back()->with('success', "Akun {$name} berhasil dihapus.");
+    }
+
+    /**
+     * Reset a member/pengurus/pembina password by super admin.
+     */
+    public function resetPassword(Request $request, User $user): RedirectResponse
+    {
+        if ($user->id === Auth::id()) {
+            return back()->with('error', 'Untuk mengganti kata sandi Anda sendiri, gunakan menu Profil Saya.');
+        }
+
+        if ($user->role === 'super_admin') {
+            return back()->with('error', 'Kata sandi sesama Super Admin tidak dapat direset dari halaman ini.');
+        }
+
+        $validated = $request->validate([
+            'new_password' => ['nullable', 'string', 'min:8', 'max:100'],
+        ], [
+            'new_password.min' => 'Kata sandi baru minimal 8 karakter.',
+        ]);
+
+        $plainPassword = trim((string) ($validated['new_password'] ?? ''));
+        if ($plainPassword === '') {
+            $plainPassword = 'Tikka-' . Str::upper(Str::random(4)) . random_int(10, 99);
+        }
+
+        $user->update([
+            'password' => Hash::make($plainPassword),
+        ]);
+
+        ActivityLog::create([
+            'user_id' => Auth::id(),
+            'action' => "Mereset kata sandi akun {$user->name}.",
+            'created_at' => now(),
+        ]);
+
+        return back()->with(
+            'success',
+            "Kata sandi {$user->name} berhasil direset menjadi: {$plainPassword} (harap segera sampaikan ke anggota & sarankan ganti di Profil Saya)."
+        );
     }
 
     /**

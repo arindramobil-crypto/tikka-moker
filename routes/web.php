@@ -176,6 +176,7 @@ Route::middleware(['auth', 'role:super_admin,pengurus,pembina'])
                 Route::get('/kelola-pengurus', [ManageUsersController::class, 'index'])->name('kelola-pengurus');
                 Route::get('/kelola-pengurus/export', [ManageUsersController::class, 'export'])->name('kelola-pengurus.export');
                 Route::patch('/kelola-pengurus/{user}/role', [ManageUsersController::class, 'updateRole'])->name('kelola-pengurus.role');
+                Route::patch('/kelola-pengurus/{user}/reset-password', [ManageUsersController::class, 'resetPassword'])->name('kelola-pengurus.reset-password');
                 Route::delete('/kelola-pengurus/{user}', [ManageUsersController::class, 'destroy'])->name('kelola-pengurus.destroy');
 
                 Route::get('/pengaturan', [SettingController::class, 'index'])->name('pengaturan');

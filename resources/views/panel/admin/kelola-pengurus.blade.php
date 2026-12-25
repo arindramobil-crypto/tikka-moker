@@ -4,6 +4,36 @@
 @section('heading', 'Kelola Pengurus & Anggota Aktif')
 
 @section('content')
+    <div
+        x-data="{
+            resetOpen: false,
+            resetAction: '',
+            resetName: '',
+            resetEmail: '',
+            newPassword: '',
+            openReset(action, name, email) {
+                this.resetAction = action;
+                this.resetName = name;
+                this.resetEmail = email;
+                this.newPassword = '';
+                this.resetOpen = true;
+            },
+            generatePass() {
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+                let part = '';
+                for (let i = 0; i < 6; i++) {
+                    part += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                this.newPassword = 'Tikka-' + part;
+            }
+        }"
+    >
+    @if (session('success'))
+        <div class="mb-4 flex items-start justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-900">
+            <span>{{ session('success') }}</span>
+        </div>
+    @endif
+
     <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <p class="text-sm text-slate-600">
             Kelola seluruh akun pengguna, cari berdasarkan nama/SMK/NIP, ubah peran, atau ekspor data anggota ke CSV/Excel.
@@ -112,6 +142,13 @@
                                         </a>
                                     @endif
                                     @if (! $isSelf && $user->role !== 'super_admin')
+                                        <button
+                                            type="button"
+                                            @click="openReset('{{ route('panel.admin.kelola-pengurus.reset-password', $user) }}', '{{ addslashes($user->name) }}', '{{ addslashes($user->email) }}')"
+                                            class="inline-flex min-h-[38px] cursor-pointer items-center rounded-xl border border-amber-200 bg-amber-50 px-3 text-xs font-semibold text-amber-800 hover:bg-amber-100"
+                                        >
+                                            Reset Sandi
+                                        </button>
                                         <form method="POST" action="{{ route('panel.admin.kelola-pengurus.role', $user) }}" class="inline-flex items-center gap-1.5">
                                             @csrf
                                             @method('PATCH')
@@ -190,6 +227,13 @@
                                 Simpan
                             </button>
                         </form>
+                        <button
+                            type="button"
+                            @click="openReset('{{ route('panel.admin.kelola-pengurus.reset-password', $user) }}', '{{ addslashes($user->name) }}', '{{ addslashes($user->email) }}')"
+                            class="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-sm font-semibold text-amber-800 hover:bg-amber-100"
+                        >
+                            Reset Password
+                        </button>
                         <form method="POST" action="{{ route('panel.admin.kelola-pengurus.destroy', $user) }}" onsubmit="return confirm('Hapus akun {{ addslashes($user->name) }} secara permanen?')">
                             @csrf
                             @method('DELETE')
@@ -207,4 +251,75 @@
         {{ $users->links() }}
     </div>
     @endif
+
+    {{-- Modal Reset Password Anggota --}}
+    <div
+        x-show="resetOpen"
+        x-cloak
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        @keydown.escape.window="resetOpen = false"
+        @click.self="resetOpen = false"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+    >
+        <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+            <h3 class="text-lg font-extrabold text-slate-900">Reset Password Anggota</h3>
+            <p class="mt-1 text-sm text-slate-500">
+                Akun: <strong class="text-slate-800" x-text="resetName"></strong>
+                <span class="block text-xs text-slate-400" x-text="resetEmail"></span>
+            </p>
+
+            <form method="POST" :action="resetAction" class="mt-5 space-y-4">
+                @csrf
+                @method('PATCH')
+
+                <div>
+                    <label for="new_password" class="mb-1.5 block text-sm font-semibold text-slate-700">
+                        Password Baru <span class="text-xs font-normal text-slate-400">(min. 8 karakter)</span>
+                    </label>
+                    <div class="flex gap-2">
+                        <input
+                            id="new_password"
+                            name="new_password"
+                            type="text"
+                            x-model="newPassword"
+                            placeholder="Kosongkan untuk acak otomatis"
+                            class="min-h-[44px] flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3.5 font-mono text-sm text-slate-900 focus:border-teal-500 focus:bg-white focus:outline-none"
+                        >
+                        <button
+                            type="button"
+                            @click="generatePass()"
+                            class="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center rounded-xl border border-blue-200 bg-blue-50 px-3.5 text-xs font-bold text-blue-900 hover:bg-blue-100"
+                        >
+                            Acak
+                        </button>
+                    </div>
+                    <p class="mt-1.5 text-xs text-slate-500">
+                        Setelah disimpan, password baru akan ditampilkan di halaman agar mudah disalin &amp; dikirim ke anggota.
+                    </p>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button
+                        type="button"
+                        @click="resetOpen = false"
+                        class="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                    >
+                        Batal
+                    </button>
+                    <button
+                        type="submit"
+                        class="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl bg-amber-500 px-5 text-sm font-bold text-slate-950 hover:bg-amber-400"
+                    >
+                        Reset Password
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
 @endsection
