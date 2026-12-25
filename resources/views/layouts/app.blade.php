@@ -38,15 +38,15 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
-    {{-- Navbar Responsif dengan Alpine.js --}}
+    {{-- Navbar Responsif Profesional (Clean & Grouped dengan Dropdown Alpine.js) --}}
     <header
-        x-data="{ mobileOpen: false }"
-        class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md"
+        x-data="{ mobileOpen: false, infoOpen: false }"
+        class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-[0_2px_16px_rgba(15,23,42,0.04)] backdrop-blur-lg"
     >
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="flex h-16 items-center justify-between gap-4 sm:h-18">
-                {{-- Brand --}}
-                <a href="{{ route('home') }}" class="flex min-h-[44px] items-center gap-3 focus:outline-none">
+            <div class="flex h-[70px] items-center justify-between gap-4">
+                {{-- Brand (shrink-0 agar tidak pernah terpotong/menumpuk) --}}
+                <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3 whitespace-nowrap focus:outline-none">
                     @if (!empty($siteSettings['site_logo']))
                         <img src="{{ asset('storage/' . $siteSettings['site_logo']) }}" alt="Logo" class="h-10 w-10 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-0.5 shadow-sm">
                     @else
@@ -62,62 +62,111 @@
                         </div>
                     @endif
                     <div class="leading-tight">
-                        <span class="block text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">
-                            MGMP Informatika &amp; KKA
+                        <span class="block text-sm font-extrabold tracking-tight text-slate-900 sm:text-[15px]">
+                            MGMP <span class="text-blue-900">Informatika</span> &amp; <span class="text-teal-700">KKA</span>
                         </span>
-                        <span class="block text-[11px] font-medium text-teal-700 sm:text-xs">
+                        <span class="block text-[11px] font-medium text-slate-500">
                             SMK Kabupaten Mojokerto
                         </span>
                     </div>
                 </a>
 
-                {{-- Menu Desktop --}}
-                <nav class="hidden items-center gap-0.5 whitespace-nowrap lg:flex" aria-label="Navigasi Utama">
+                {{-- Menu Desktop (Rapi 5 Item Utama + Dropdown Informasi) --}}
+                <nav class="hidden items-center gap-1 rounded-2xl border border-slate-200/70 bg-slate-50/80 p-1 whitespace-nowrap lg:flex" aria-label="Navigasi Utama">
                     <a
                         href="{{ route('home') }}"
-                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('home') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                        class="inline-flex h-10 items-center rounded-xl px-4 text-sm font-semibold transition {{ request()->routeIs('home') ? 'bg-white text-blue-950 shadow-xs ring-1 ring-slate-200/80' : 'text-slate-600 hover:bg-white/70 hover:text-slate-900' }}"
                     >
                         Beranda
                     </a>
+
                     <a
                         href="{{ route('profil-mgmp') }}"
-                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('profil-mgmp') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                        class="inline-flex h-10 items-center rounded-xl px-4 text-sm font-semibold transition {{ request()->routeIs('profil-mgmp') ? 'bg-white text-blue-950 shadow-xs ring-1 ring-slate-200/80' : 'text-slate-600 hover:bg-white/70 hover:text-slate-900' }}"
                     >
-                        Profil MGMP
+                        Profil
                     </a>
-                    <a
-                        href="{{ route('berita.index') }}"
-                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('berita.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
-                    >
-                        Berita
-                    </a>
-                    <a
-                        href="{{ route('pengumuman.index') }}"
-                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('pengumuman.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
-                    >
-                        Pengumuman
-                    </a>
+
+                    {{-- Dropdown Informasi (Berita, Pengumuman, Agenda, Galeri) --}}
+                    @php
+                        $infoActive = request()->routeIs('berita.*', 'pengumuman.*', 'agenda.*', 'galeri.*');
+                    @endphp
+                    <div class="relative" @mouseenter="infoOpen = true" @mouseleave="infoOpen = false">
+                        <button
+                            type="button"
+                            @click="infoOpen = !infoOpen"
+                            @keydown.escape.window="infoOpen = false"
+                            :aria-expanded="infoOpen.toString()"
+                            class="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl px-4 text-sm font-semibold transition {{ $infoActive ? 'bg-white text-blue-950 shadow-xs ring-1 ring-slate-200/80' : 'text-slate-600 hover:bg-white/70 hover:text-slate-900' }}"
+                        >
+                            <span>Informasi</span>
+                            <svg class="h-4 w-4 text-slate-400 transition-transform duration-200" :class="infoOpen ? 'rotate-180 text-teal-600' : ''" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"></path></svg>
+                        </button>
+
+                        <div
+                            x-show="infoOpen"
+                            x-cloak
+                            x-transition:enter="transition ease-out duration-150"
+                            x-transition:enter-start="opacity-0 translate-y-1.5 scale-95"
+                            x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                            x-transition:leave="transition ease-in duration-100"
+                            x-transition:leave-start="opacity-100 scale-100"
+                            x-transition:leave-end="opacity-0 translate-y-1 scale-95"
+                            @click.outside="infoOpen = false"
+                            class="absolute left-0 mt-2 w-72 rounded-2xl border border-slate-200/90 bg-white p-2 shadow-xl shadow-slate-900/10"
+                        >
+                            <a href="{{ route('berita.index') }}" class="flex items-start gap-3 rounded-xl p-2.5 transition {{ request()->routeIs('berita.*') ? 'bg-blue-50/80' : 'hover:bg-slate-50' }}">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-900">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path></svg>
+                                </span>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900">Berita Kegiatan</p>
+                                    <p class="text-xs text-slate-500">Liputan workshop &amp; praktik baik</p>
+                                </div>
+                            </a>
+
+                            <a href="{{ route('pengumuman.index') }}" class="flex items-start gap-3 rounded-xl p-2.5 transition {{ request()->routeIs('pengumuman.*') ? 'bg-teal-50/80' : 'hover:bg-slate-50' }}">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
+                                </span>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900">Pengumuman Resmi</p>
+                                    <p class="text-xs text-slate-500">Edaran &amp; jadwal penting MGMP</p>
+                                </div>
+                            </a>
+
+                            <a href="{{ route('agenda.index') }}" class="flex items-start gap-3 rounded-xl p-2.5 transition {{ request()->routeIs('agenda.*') ? 'bg-amber-50/80' : 'hover:bg-slate-50' }}">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                </span>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900">Agenda &amp; Presensi</p>
+                                    <p class="text-xs text-slate-500">Daftar hadir &amp; E-Sertifikat</p>
+                                </div>
+                            </a>
+
+                            <a href="{{ route('galeri.index') }}" class="flex items-start gap-3 rounded-xl p-2.5 transition {{ request()->routeIs('galeri.*') ? 'bg-cyan-50/80' : 'hover:bg-slate-50' }}">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-cyan-700">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                                </span>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900">Galeri Kegiatan</p>
+                                    <p class="text-xs text-slate-500">Album foto &amp; dokumentasi</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
                     <a
                         href="{{ route('bank-modul.index') }}"
-                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('bank-modul.*') ? 'bg-teal-50 text-teal-800' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                        class="inline-flex h-10 items-center rounded-xl px-4 text-sm font-semibold transition {{ request()->routeIs('bank-modul.*') ? 'bg-white text-teal-700 shadow-xs ring-1 ring-slate-200/80' : 'text-slate-600 hover:bg-white/70 hover:text-slate-900' }}"
                     >
                         Bank Modul
                     </a>
-                    <a
-                        href="{{ route('agenda.index') }}"
-                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('agenda.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
-                    >
-                        Agenda
-                    </a>
-                    <a
-                        href="{{ route('galeri.index') }}"
-                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('galeri.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
-                    >
-                        Galeri
-                    </a>
+
                     <a
                         href="{{ route('forum.index') }}"
-                        class="inline-flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-semibold transition {{ request()->routeIs('forum.*') ? 'bg-blue-50 text-blue-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                        class="inline-flex h-10 items-center rounded-xl px-4 text-sm font-semibold transition {{ request()->routeIs('forum.*') ? 'bg-white text-blue-950 shadow-xs ring-1 ring-slate-200/80' : 'text-slate-600 hover:bg-white/70 hover:text-slate-900' }}"
                     >
                         Forum
                     </a>
@@ -136,7 +185,7 @@
                         @endphp
                         <a
                             href="{{ $panelRoute }}"
-                            class="inline-flex min-h-[44px] items-center rounded-xl bg-blue-900 px-4 text-sm font-semibold text-white transition hover:bg-blue-800"
+                            class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-950 via-blue-900 to-teal-700 px-4 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
                         >
                             {{ $panelLabel }}
                         </a>
@@ -144,7 +193,7 @@
                             @csrf
                             <button
                                 type="submit"
-                                class="inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700"
+                                class="inline-flex h-10 cursor-pointer items-center rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
                             >
                                 Keluar
                             </button>
@@ -152,13 +201,13 @@
                     @else
                         <a
                             href="{{ route('login') }}"
-                            class="inline-flex min-h-[44px] items-center rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-900"
+                            class="inline-flex h-10 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-900"
                         >
                             Masuk
                         </a>
                         <a
                             href="{{ route('register') }}"
-                            class="inline-flex min-h-[44px] items-center rounded-xl bg-gradient-to-r from-blue-900 to-teal-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:from-blue-800 hover:to-teal-500"
+                            class="inline-flex h-10 items-center rounded-xl bg-gradient-to-r from-blue-950 to-teal-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
                         >
                             Daftar
                         </a>
