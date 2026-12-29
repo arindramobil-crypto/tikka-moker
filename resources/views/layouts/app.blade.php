@@ -155,6 +155,16 @@
                                     <p class="text-xs text-slate-500">Album foto &amp; dokumentasi</p>
                                 </div>
                             </a>
+
+                            <a href="{{ route('pojok-tools.index') }}" class="flex items-start gap-3 rounded-xl p-2.5 transition {{ request()->routeIs('pojok-tools.*') ? 'bg-violet-50/80' : 'hover:bg-slate-50' }}">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-700">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7L12 16.5 5.7 21l2.3-7-6-4.6h7.6z"></path></svg>
+                                </span>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900">Pojok Kuis &amp; Tools AI</p>
+                                    <p class="text-xs text-slate-500">Prompt ajar, kuis, &amp; kalkulator lab</p>
+                                </div>
+                            </a>
                         </div>
                     </div>
 
@@ -302,6 +312,12 @@
                 >
                     Forum Diskusi
                 </a>
+                <a
+                    href="{{ route('pojok-tools.index') }}"
+                    class="flex min-h-[44px] items-center rounded-xl px-4 text-sm font-semibold {{ request()->routeIs('pojok-tools.*') ? 'bg-teal-50 text-teal-800' : 'text-slate-700 hover:bg-slate-100' }}"
+                >
+                    Pojok Kuis &amp; Tools AI
+                </a>
 
                 <div class="mt-3 grid grid-cols-1 gap-2.5 border-t border-slate-100 pt-3 sm:grid-cols-2">
                     @auth
@@ -404,6 +420,7 @@
                         <li><a href="{{ route('agenda.index') }}" class="text-slate-400 transition hover:text-cyan-300">Agenda Kegiatan</a></li>
                         <li><a href="{{ route('galeri.index') }}" class="text-slate-400 transition hover:text-cyan-300">Galeri Kegiatan</a></li>
                         <li><a href="{{ route('forum.index') }}" class="text-slate-400 transition hover:text-cyan-300">Forum Diskusi</a></li>
+                        <li><a href="{{ route('pojok-tools.index') }}" class="text-slate-400 transition hover:text-cyan-300">Pojok Kuis &amp; Tools AI</a></li>
                     </ul>
                 </div>
 

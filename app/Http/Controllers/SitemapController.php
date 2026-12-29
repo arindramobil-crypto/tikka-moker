@@ -27,6 +27,7 @@ class SitemapController extends Controller
             ['loc' => route('agenda.index'), 'priority' => '0.8', 'changefreq' => 'weekly'],
             ['loc' => route('galeri.index'), 'priority' => '0.7', 'changefreq' => 'weekly'],
             ['loc' => route('forum.index'), 'priority' => '0.8', 'changefreq' => 'daily'],
+            ['loc' => route('pojok-tools.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
         ];
 
         foreach ($staticPages as $page) {
