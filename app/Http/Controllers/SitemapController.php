@@ -12,6 +12,7 @@ class SitemapController extends Controller
 {
     /**
      * Generate a dynamic XML sitemap for Google & search engines.
+     * Built directly in PHP to avoid Blade/short_open_tag issues on production servers.
      */
     public function index(): Response
     {
@@ -78,7 +79,24 @@ class SitemapController extends Controller
                 });
         }
 
-        $xml = view('sitemap', ['urls' => $urls])->render();
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+        foreach ($urls as $url) {
+            $loc = htmlspecialchars($url['loc'], ENT_XML1 | ENT_QUOTES, 'UTF-8');
+            $lastmod = htmlspecialchars($url['lastmod'], ENT_XML1 | ENT_QUOTES, 'UTF-8');
+            $changefreq = htmlspecialchars($url['changefreq'], ENT_XML1 | ENT_QUOTES, 'UTF-8');
+            $priority = htmlspecialchars($url['priority'], ENT_XML1 | ENT_QUOTES, 'UTF-8');
+
+            $xml .= "  <url>\n";
+            $xml .= "    <loc>{$loc}</loc>\n";
+            $xml .= "    <lastmod>{$lastmod}</lastmod>\n";
+            $xml .= "    <changefreq>{$changefreq}</changefreq>\n";
+            $xml .= "    <priority>{$priority}</priority>\n";
+            $xml .= "  </url>\n";
+        }
+
+        $xml .= '</urlset>' . "\n";
 
         return response($xml, 200)
             ->header('Content-Type', 'application/xml; charset=UTF-8');
