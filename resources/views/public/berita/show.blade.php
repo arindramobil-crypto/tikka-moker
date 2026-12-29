@@ -89,7 +89,7 @@
             @php
                 $hasHtml = strip_tags($post->content) !== $post->content;
                 $safeHtml = $hasHtml
-                    ? strip_tags($post->content, '<p><br><b><strong><i><em><u><s><h2><h3><ul><ol><li><blockquote><span><a><hr><div>')
+                    ? \App\Support\HtmlSanitizer::clean($post->content)
                     : nl2br(e($post->content));
             @endphp
             <div class="post-rich-content mt-8 text-base leading-relaxed text-slate-700 sm:text-[17px]">

@@ -64,7 +64,7 @@ class ResourceModerationController extends Controller
             'category' => ['required', 'in:informatika,kka,kisi_kisi,media_lab'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:1500'],
-            'gdrive_url' => ['required', 'url', 'max:500'],
+            'gdrive_url' => ['required', 'url', 'max:500', 'regex:/^https?:\/\//i'],
             'auto_approve' => ['nullable', 'boolean'],
         ], [
             'category.required' => 'Kategori modul wajib dipilih.',
@@ -120,7 +120,7 @@ class ResourceModerationController extends Controller
             'category' => ['required', 'in:informatika,kka,kisi_kisi,media_lab'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:1500'],
-            'gdrive_url' => ['required', 'url', 'max:500'],
+            'gdrive_url' => ['required', 'url', 'max:500', 'regex:/^https?:\/\//i'],
             'auto_approve' => ['nullable', 'boolean'],
         ], [
             'category.required' => 'Kategori modul wajib dipilih.',

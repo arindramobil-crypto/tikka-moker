@@ -47,7 +47,7 @@ class SettingController extends Controller
         $validated = $request->validate([
             'site_name' => ['required', 'string', 'max:255'],
             'secretariat_address' => ['nullable', 'string', 'max:500'],
-            'whatsapp_group_url' => ['nullable', 'url', 'max:500'],
+            'whatsapp_group_url' => ['nullable', 'url', 'max:500', 'regex:/^https?:\/\//i'],
             'site_tagline' => ['nullable', 'string', 'max:500'],
             'contact_email' => ['nullable', 'email', 'max:255'],
             'profile_about' => ['nullable', 'string', 'max:3000'],

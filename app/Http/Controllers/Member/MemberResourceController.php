@@ -49,7 +49,7 @@ class MemberResourceController extends Controller
             'category' => ['required', 'in:informatika,kka,kisi_kisi,media_lab'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:1500'],
-            'gdrive_url' => ['required', 'url', 'max:500'],
+            'gdrive_url' => ['required', 'url', 'max:500', 'regex:/^https?:\/\//i'],
         ], [
             'category.required' => 'Kategori modul wajib dipilih.',
             'title.required' => 'Judul modul wajib diisi.',
@@ -101,7 +101,7 @@ class MemberResourceController extends Controller
             'category' => ['required', 'in:informatika,kka,kisi_kisi,media_lab'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:1500'],
-            'gdrive_url' => ['required', 'url', 'max:500'],
+            'gdrive_url' => ['required', 'url', 'max:500', 'regex:/^https?:\/\//i'],
         ], [
             'category.required' => 'Kategori modul wajib dipilih.',
             'title.required' => 'Judul modul wajib diisi.',
