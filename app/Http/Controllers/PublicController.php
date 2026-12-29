@@ -130,6 +130,13 @@ class PublicController extends Controller
             ->where('is_published', true)
             ->firstOrFail();
 
+        // Increment view counter once per session for each post
+        $sessionKey = 'viewed_post_' . $post->id;
+        if (! session()->has($sessionKey)) {
+            $post->increment('views_count');
+            session()->put($sessionKey, true);
+        }
+
         $relatedPosts = Post::with('user')
             ->where('type', $post->type)
             ->where('is_published', true)

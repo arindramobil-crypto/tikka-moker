@@ -76,7 +76,7 @@
                                     {{ $post->created_at->translatedFormat('d M Y') }}
                                 </time>
                                 <span>&bull;</span>
-                                <span class="truncate">{{ $post->user->name ?? 'Pengurus MGMP' }}</span>
+                                <span>{{ number_format($post->views_count) }}× dilihat</span>
                             </div>
 
                             <h2 class="mt-2 line-clamp-2 text-lg font-bold leading-snug text-slate-900 group-hover:text-blue-900">

@@ -61,7 +61,7 @@
                                 {{ $item->created_at->translatedFormat('d F Y') }}
                             </time>
                             <span class="text-slate-300">&bull;</span>
-                            <span class="text-slate-500">{{ $item->user->name ?? 'Pengurus MGMP' }}</span>
+                            <span class="text-slate-500">{{ number_format($item->views_count) }}× dilihat</span>
                         </div>
 
                         <h2 class="mt-3 text-lg font-bold leading-snug text-slate-900 hover:text-blue-900 sm:text-xl">

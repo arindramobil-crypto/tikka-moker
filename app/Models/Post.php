@@ -23,6 +23,7 @@ class Post extends Model
         'content',
         'thumbnail',
         'is_published',
+        'views_count',
     ];
 
     /**
@@ -34,6 +35,7 @@ class Post extends Model
     {
         return [
             'is_published' => 'boolean',
+            'views_count' => 'integer',
         ];
     }
 

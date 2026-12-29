@@ -1,2 +1,8 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /panel
+Disallow: /dashboard
+Disallow: /modul-saya
+Disallow: /profil
+
+Sitemap: https://tikka-moker.org/sitemap.xml

@@ -36,6 +36,7 @@
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @yield('head_extra')
 </head>
 <body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-800 antialiased">
     {{-- Navbar Responsif Profesional (Clean & Grouped dengan Dropdown Alpine.js) --}}

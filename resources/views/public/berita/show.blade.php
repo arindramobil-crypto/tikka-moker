@@ -15,6 +15,29 @@
 @section('og_image', $ogImage)
 @section('og_url', route('berita.show', $post->slug))
 
+@section('head_extra')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'Article',
+            'headline' => $post->title,
+            'description' => $plainExcerpt,
+            'image' => [$ogImage],
+            'datePublished' => $post->created_at?->toIso8601String(),
+            'dateModified' => $post->updated_at?->toIso8601String(),
+            'author' => [
+                '@type' => 'Person',
+                'name' => $post->user->name ?? 'Pengurus MGMP',
+            ],
+            'publisher' => [
+                '@type' => 'Organization',
+                'name' => $siteSettings['site_name'] ?? 'MGMP Informatika & KKA SMK Kabupaten Mojokerto',
+            ],
+            'mainEntityOfPage' => route('berita.show', $post->slug),
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+@endsection
+
 @section('content')
     <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
         <div class="mb-6">
@@ -40,6 +63,11 @@
                 <span class="text-slate-300">&bull;</span>
                 <span class="font-medium text-slate-600">
                     Oleh {{ $post->user->name ?? 'Pengurus MGMP' }}
+                </span>
+                <span class="text-slate-300">&bull;</span>
+                <span class="inline-flex items-center gap-1 font-medium text-teal-700">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    {{ number_format($post->views_count) }}× dilihat
                 </span>
             </div>
 
@@ -68,24 +96,47 @@
                 {!! $safeHtml !!}
             </div>
 
-            {{-- Bagikan ke WhatsApp --}}
-            <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:items-center">
-                <p class="text-sm font-medium text-slate-600">Bagikan informasi ini kepada rekan guru:</p>
-                <a
-                    href="https://wa.me/?text={{ urlencode($post->title . ' — ' . route('berita.show', $post->slug)) }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-semibold text-white transition hover:bg-emerald-700"
-                >
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="18" cy="5" r="3"></circle>
-                        <circle cx="6" cy="12" r="3"></circle>
-                        <circle cx="18" cy="19" r="3"></circle>
-                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                    </svg>
-                    Bagikan ke WhatsApp
-                </a>
+            {{-- Bagikan ke Media Sosial + Salin Link --}}
+            @php
+                $shareUrl = route('berita.show', $post->slug);
+                $shareText = $post->title;
+            @endphp
+            <div x-data="{ copied: false }" class="mt-10 border-t border-slate-200 pt-6">
+                <p class="mb-3 text-sm font-semibold text-slate-700">Bagikan informasi ini kepada rekan guru:</p>
+                <div class="flex flex-wrap gap-2.5">
+                    <a
+                        href="https://wa.me/?text={{ urlencode($shareText . ' — ' . $shareUrl) }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white transition hover:bg-emerald-700 sm:text-sm"
+                    >
+                        WhatsApp
+                    </a>
+                    <a
+                        href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($shareUrl) }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-blue-700 px-4 text-xs font-bold text-white transition hover:bg-blue-800 sm:text-sm"
+                    >
+                        Facebook
+                    </a>
+                    <a
+                        href="https://t.me/share/url?url={{ urlencode($shareUrl) }}&text={{ urlencode($shareText) }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-sky-500 px-4 text-xs font-bold text-white transition hover:bg-sky-600 sm:text-sm"
+                    >
+                        Telegram
+                    </a>
+                    <button
+                        type="button"
+                        @click="navigator.clipboard?.writeText('{{ $shareUrl }}').then(() => { copied = true; setTimeout(() => copied = false, 2500); })"
+                        class="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-xs font-bold text-slate-700 transition hover:bg-slate-100 sm:text-sm"
+                    >
+                        <span x-show="!copied">Salin Link</span>
+                        <span x-show="copied" x-cloak class="text-teal-700">✓ Tersalin!</span>
+                    </button>
+                </div>
             </div>
         </header>
 
