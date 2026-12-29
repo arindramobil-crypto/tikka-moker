@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
@@ -26,6 +28,123 @@
 
 .bottom-nav-bar {
     padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Global Dark Mode overrides (clean, cohesive Navy/Slate palette) */
+html.dark body {
+    background-color: #0b1220;
+    color: #e2e8f0;
+}
+html.dark header.sticky {
+    background-color: rgba(15, 23, 42, 0.92) !important;
+    border-color: rgba(51, 65, 85, 0.85) !important;
+}
+html.dark .bg-white {
+    background-color: #111b2e !important;
+}
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/80,
+html.dark .bg-slate-50\/70 {
+    background-color: #0f172a !important;
+}
+html.dark .bg-slate-100 {
+    background-color: #1e293b !important;
+}
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+    color: #f1f5f9 !important;
+}
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+    color: #cbd5e1 !important;
+}
+html.dark .text-slate-500 {
+    color: #94a3b8 !important;
+}
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/70,
+html.dark .border-slate-100,
+html.dark .border-slate-300 {
+    border-color: #243249 !important;
+}
+html.dark .bottom-nav-bar {
+    background-color: rgba(15, 23, 42, 0.96) !important;
+    border-color: #1e293b !important;
+}
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html.dark textarea,
+html.dark select {
+    background-color: #0b1220 !important;
+    color: #f1f5f9 !important;
+    border-color: #334155 !important;
+}
+/* Keep white print cards & KTA faces always bright in dark mode */
+html.dark .kta-pearl-bg,
+html.dark .kta-back,
+html.dark .kta-print-wrap .bg-white,
+html.dark .certificate-sheet {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+html.dark .kta-pearl-bg .text-slate-900,
+html.dark .kta-back .text-slate-900 {
+    color: #0f172a !important;
+}
+html.dark .kta-pearl-bg .text-slate-800,
+html.dark .kta-back .text-slate-600 {
+    color: #334155 !important;
+}
+
+/* Rich text content typography on public Berita & Pengumuman detail */
+.post-rich-content h2 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    font-weight: 800;
+    margin-top: 1.25rem;
+    margin-bottom: 0.6rem;
+    color: #0f172a;
+}
+.post-rich-content h3 {
+    font-size: 1.2rem;
+    line-height: 1.35;
+    font-weight: 700;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    color: #1e3a8a;
+}
+.post-rich-content p {
+    margin-bottom: 0.75rem;
+}
+.post-rich-content ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 0.85rem;
+}
+.post-rich-content ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+    margin-bottom: 0.85rem;
+}
+.post-rich-content blockquote {
+    border-left: 4px solid #0d9488;
+    background: #f0fdfa;
+    padding: 0.75rem 1rem;
+    border-radius: 0 0.75rem 0.75rem 0;
+    margin: 1rem 0;
+    font-style: italic;
+    color: #115e59;
+}
+.post-rich-content a {
+    color: #0d9488;
+    text-decoration: underline;
+    font-weight: 600;
+}
+html.dark .post-rich-content h2 { color: #f8fafc; }
+html.dark .post-rich-content h3 { color: #67e8f9; }
+html.dark .post-rich-content blockquote {
+    background: rgba(13, 148, 136, 0.14);
+    color: #99f6e4;
 }
 
 /* Smooth dynamic animations (clearly visible on mobile & desktop) */

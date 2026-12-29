@@ -58,8 +58,14 @@
                 </div>
             @endif
 
-            <div class="mt-8 space-y-4 text-base leading-relaxed text-slate-700 sm:text-[17px]">
-                {!! nl2br(e($post->content)) !!}
+            @php
+                $hasHtml = strip_tags($post->content) !== $post->content;
+                $safeHtml = $hasHtml
+                    ? strip_tags($post->content, '<p><br><b><strong><i><em><u><s><h2><h3><ul><ol><li><blockquote><span><a><hr><div>')
+                    : nl2br(e($post->content));
+            @endphp
+            <div class="post-rich-content mt-8 text-base leading-relaxed text-slate-700 sm:text-[17px]">
+                {!! $safeHtml !!}
             </div>
 
             {{-- Bagikan ke WhatsApp --}}

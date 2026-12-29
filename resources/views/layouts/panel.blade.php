@@ -246,6 +246,7 @@
                 </div>
 
                 <div class="flex items-center gap-3">
+                    <x-theme-toggle />
                     <div class="hidden text-right sm:block">
                         <p class="text-sm font-semibold text-slate-900">{{ auth()->user()->name }}</p>
                         <p class="text-xs font-medium text-teal-700">

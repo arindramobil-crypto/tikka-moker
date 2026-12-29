@@ -67,17 +67,116 @@
                 </p>
             </div>
 
-            <div>
+            <div
+                x-data="{
+                    showSymbols: false,
+                    showHtml: false,
+                    symbols: ['★', '✓', '✔', '➤', '➜', '•', '📌', '📢', '📅', '📍', '🕒', '🎯', '💡', '🏆', '📚', '💻', '🤖', '🎓', '⚠️', '🔗', '📞', '✨', '🔥', '🎉'],
+                    init() {
+                        const raw = this.$refs.hidden.value || '';
+                        if (raw && !/<[a-z][\s\S]*>/i.test(raw)) {
+                            this.$refs.editor.innerHTML = raw.replace(/\n/g, '<br>');
+                        } else {
+                            this.$refs.editor.innerHTML = raw;
+                        }
+                    },
+                    sync() {
+                        if (!this.showHtml) {
+                            this.$refs.hidden.value = this.$refs.editor.innerHTML;
+                        } else {
+                            this.$refs.editor.innerHTML = this.$refs.hidden.value;
+                        }
+                    },
+                    cmd(command, value = null) {
+                        this.$refs.editor.focus();
+                        document.execCommand(command, false, value);
+                        this.sync();
+                    },
+                    insertSymbol(sym) {
+                        this.$refs.editor.focus();
+                        document.execCommand('insertText', false, sym);
+                        this.sync();
+                    },
+                    toggleHtml() {
+                        if (!this.showHtml) {
+                            this.$refs.hidden.value = this.$refs.editor.innerHTML;
+                        } else {
+                            this.$refs.editor.innerHTML = this.$refs.hidden.value;
+                        }
+                        this.showHtml = !this.showHtml;
+                    },
+                }"
+            >
                 <label for="content" class="mb-1.5 block text-sm font-semibold text-slate-700">
                     Isi {{ $label }} <span class="text-rose-500">*</span>
                 </label>
+
+                {{-- Toolbar Format Huruf, Ukuran, Warna, & Simbol --}}
+                <div class="flex flex-wrap items-center gap-1 rounded-t-xl border border-b-0 border-slate-300 bg-slate-50 p-2">
+                    <button type="button" @click="cmd('formatBlock', 'h2')" class="min-h-[34px] cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-extrabold text-slate-800 hover:bg-blue-50" title="Judul Besar">H2</button>
+                    <button type="button" @click="cmd('formatBlock', 'h3')" class="min-h-[34px] cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-800 hover:bg-blue-50" title="Subjudul">H3</button>
+                    <button type="button" @click="cmd('formatBlock', 'p')" class="min-h-[34px] cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-blue-50" title="Paragraf Normal">Normal</button>
+
+                    <span class="mx-1 h-5 w-px bg-slate-300"></span>
+
+                    <button type="button" @click="cmd('bold')" class="min-h-[34px] w-8 cursor-pointer rounded-lg border border-slate-200 bg-white text-xs font-black text-slate-900 hover:bg-blue-50" title="Tebal">B</button>
+                    <button type="button" @click="cmd('italic')" class="min-h-[34px] w-8 cursor-pointer rounded-lg border border-slate-200 bg-white text-xs italic font-semibold text-slate-900 hover:bg-blue-50" title="Miring">I</button>
+                    <button type="button" @click="cmd('underline')" class="min-h-[34px] w-8 cursor-pointer rounded-lg border border-slate-200 bg-white text-xs underline font-semibold text-slate-900 hover:bg-blue-50" title="Garis Bawah">U</button>
+                    <button type="button" @click="cmd('strikeThrough')" class="min-h-[34px] w-8 cursor-pointer rounded-lg border border-slate-200 bg-white text-xs line-through text-slate-700 hover:bg-blue-50" title="Coret">S</button>
+
+                    <span class="mx-1 h-5 w-px bg-slate-300"></span>
+
+                    <button type="button" @click="cmd('foreColor', '#1e3a8a')" class="flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-blue-50" title="Warna Royal Blue"><span class="h-4 w-4 rounded-full bg-blue-900"></span></button>
+                    <button type="button" @click="cmd('foreColor', '#0d9488')" class="flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-teal-50" title="Warna Teal"><span class="h-4 w-4 rounded-full bg-teal-600"></span></button>
+                    <button type="button" @click="cmd('foreColor', '#d97706')" class="flex h-[34px] w-[34px] cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white hover:bg-amber-50" title="Warna Emas/Amber"><span class="h-4 w-4 rounded-full bg-amber-600"></span></button>
+
+                    <span class="mx-1 h-5 w-px bg-slate-300"></span>
+
+                    <button type="button" @click="cmd('insertUnorderedList')" class="min-h-[34px] cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:bg-blue-50" title="Daftar Poin">• List</button>
+                    <button type="button" @click="cmd('insertOrderedList')" class="min-h-[34px] cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:bg-blue-50" title="Daftar Nomor">1. List</button>
+                    <button type="button" @click="cmd('formatBlock', 'blockquote')" class="min-h-[34px] cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:bg-blue-50" title="Kutipan">&ldquo; Kutipan</button>
+
+                    <span class="mx-1 h-5 w-px bg-slate-300"></span>
+
+                    <button type="button" @click="showSymbols = !showSymbols" :class="showSymbols ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-teal-700 border-teal-200'" class="min-h-[34px] cursor-pointer rounded-lg border px-2.5 text-xs font-bold hover:opacity-90" title="Sisipkan Simbol / Emoji">
+                        ★ Simbol
+                    </button>
+                    <button type="button" @click="toggleHtml()" class="ml-auto min-h-[34px] cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-slate-500 hover:bg-slate-100" x-text="showHtml ? 'Mode Visual' : 'HTML'">HTML</button>
+                </div>
+
+                {{-- Picker Karakter & Simbol --}}
+                <div x-show="showSymbols" x-cloak class="flex flex-wrap gap-1.5 border-x border-slate-300 bg-teal-50/60 p-2.5">
+                    <template x-for="sym in symbols" :key="sym">
+                        <button
+                            type="button"
+                            @click="insertSymbol(sym)"
+                            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-base transition hover:scale-110 hover:border-teal-400"
+                            x-text="sym"
+                        ></button>
+                    </template>
+                </div>
+
+                {{-- Area Editor Visual --}}
+                <div
+                    x-ref="editor"
+                    x-show="!showHtml"
+                    contenteditable="true"
+                    @input="sync()"
+                    @blur="sync()"
+                    class="post-rich-content min-h-[260px] w-full rounded-b-xl border border-slate-300 bg-white px-4 py-3 text-sm leading-relaxed text-slate-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:outline-none"
+                ></div>
+
+                {{-- Textarea Sinkronisasi & Mode HTML --}}
                 <textarea
                     id="content"
+                    x-ref="hidden"
+                    x-show="showHtml"
                     name="content"
-                    rows="10"
+                    rows="11"
                     required
+                    @input="if (showHtml) $refs.editor.innerHTML = $el.value"
                     placeholder="Tuliskan isi lengkap {{ strtolower($label) }} di sini..."
-                    class="block w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-900 focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:outline-none"
+                    class="block w-full rounded-b-xl border border-slate-300 bg-slate-950 px-4 py-3 font-mono text-xs leading-relaxed text-cyan-200 focus:border-teal-500 focus:outline-none"
                 >{{ old('content', $post?->content) }}</textarea>
             </div>
 

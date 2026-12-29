@@ -22,6 +22,21 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MGMP TI-KKA">
 <script>
+    (function () {
+        try {
+            const theme = localStorage.getItem('mgmp_theme');
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        } catch (e) {}
+    })();
+    window.toggleMgmpTheme = function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+            localStorage.setItem('mgmp_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        window.dispatchEvent(new CustomEvent('mgmp-theme-changed', { detail: isDark }));
+    };
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('/sw.js').catch(() => {});

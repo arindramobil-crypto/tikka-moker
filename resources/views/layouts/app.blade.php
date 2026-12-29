@@ -172,8 +172,9 @@
                     </a>
                 </nav>
 
-                {{-- Tombol Auth Desktop --}}
+                {{-- Tombol Auth Desktop + Dark Mode --}}
                 <div class="hidden shrink-0 items-center gap-2 whitespace-nowrap lg:flex">
+                    <x-theme-toggle />
                     @auth
                         @php
                             $panelRoute = in_array(auth()->user()->role, ['super_admin', 'pengurus', 'pembina'], true)
@@ -214,24 +215,27 @@
                     @endauth
                 </div>
 
-                {{-- Tombol Hamburger Mobile (tap target >= 44px) --}}
-                <button
-                    type="button"
-                    @click="mobileOpen = !mobileOpen"
-                    :aria-expanded="mobileOpen.toString()"
-                    aria-label="Toggle menu navigasi"
-                    class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-100 focus:ring-2 focus:ring-teal-500 focus:outline-none lg:hidden"
-                >
-                    <svg x-show="!mobileOpen" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="4" y1="7" x2="20" y2="7"></line>
-                        <line x1="4" y1="12" x2="20" y2="12"></line>
-                        <line x1="4" y1="17" x2="20" y2="17"></line>
-                    </svg>
-                    <svg x-show="mobileOpen" x-cloak class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
+                {{-- Dark Mode & Tombol Hamburger Mobile (tap target >= 44px) --}}
+                <div class="flex items-center gap-2 lg:hidden">
+                    <x-theme-toggle />
+                    <button
+                        type="button"
+                        @click="mobileOpen = !mobileOpen"
+                        :aria-expanded="mobileOpen.toString()"
+                        aria-label="Toggle menu navigasi"
+                        class="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-100 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                    >
+                        <svg x-show="!mobileOpen" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="4" y1="7" x2="20" y2="7"></line>
+                            <line x1="4" y1="12" x2="20" y2="12"></line>
+                            <line x1="4" y1="17" x2="20" y2="17"></line>
+                        </svg>
+                        <svg x-show="mobileOpen" x-cloak class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
 
