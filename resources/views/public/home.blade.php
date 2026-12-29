@@ -156,6 +156,48 @@
         </div>
     </section>
 
+    {{-- Banner Integrasi PicoSim Lab (lab.tikka-moker.org) --}}
+    <section class="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-950 via-blue-950 to-emerald-900 p-6 text-white shadow-xl sm:p-8">
+            <div class="pointer-events-none absolute -top-16 -right-12 h-56 w-56 rounded-full bg-emerald-400/20 blur-3xl"></div>
+            <div class="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                <div class="flex items-start gap-4">
+                    <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 shadow-lg">
+                        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
+                    </div>
+                    <div>
+                        <span class="inline-flex rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-emerald-300 uppercase ring-1 ring-emerald-300/30">
+                            Lab Virtual Gratis &bull; lab.tikka-moker.org
+                        </span>
+                        <h2 class="mt-2 text-xl font-extrabold sm:text-2xl">
+                            PicoSim Lab — Simulator Raspberry Pi Pico
+                        </h2>
+                        <p class="mt-1 max-w-xl text-sm text-blue-100/85">
+                            Praktik mikrokontroler, LED, sensor, dan pemrograman langsung dari browser HP atau komputer lab tanpa perlu perangkat keras!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
+                    <a
+                        href="https://lab.tikka-moker.org"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 px-6 text-sm font-extrabold text-slate-950 shadow-md transition hover:from-emerald-300 hover:to-teal-300"
+                    >
+                        Buka PicoSim Lab &nearr;
+                    </a>
+                    <a
+                        href="{{ route('pojok-tools.index') }}"
+                        class="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white transition hover:bg-white/20"
+                    >
+                        Kuis &amp; Tools AI
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     {{-- Pengumuman Terbaru & Berita Terkini --}}
     <section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-3">

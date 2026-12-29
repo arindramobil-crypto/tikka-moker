@@ -50,6 +50,14 @@
             >
                 <span>🧮 Kalkulator Lab &amp; Koding</span>
             </button>
+            <a
+                href="https://lab.tikka-moker.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-50 px-4 text-xs font-extrabold text-emerald-800 ring-1 ring-emerald-200 transition hover:bg-emerald-600 hover:text-white sm:ml-auto sm:flex-none sm:text-sm"
+            >
+                <span>⚡ PicoSim Lab (Pi Pico) &nearr;</span>
+            </a>
         </div>
 
         {{-- TAB 1: PROMPT BUILDER MODUL AJAR AI --}}
