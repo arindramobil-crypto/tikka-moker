@@ -180,12 +180,10 @@
 
                 <div class="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
                     <a
-                        href="https://lab.tikka-moker.org"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="{{ route('lab.index') }}"
                         class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 px-6 text-sm font-extrabold text-slate-950 shadow-md transition hover:from-emerald-300 hover:to-teal-300"
                     >
-                        Buka PicoSim Lab &nearr;
+                        Buka PicoSim Lab
                     </a>
                     <a
                         href="{{ route('pojok-tools.index') }}"

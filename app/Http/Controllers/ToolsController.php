@@ -13,4 +13,12 @@ class ToolsController extends Controller
     {
         return view('public.tools.index');
     }
+
+    /**
+     * Display PicoSim Lab (lab.tikka-moker.org) embedded inside the portal.
+     */
+    public function lab(): View
+    {
+        return view('public.tools.lab');
+    }
 }

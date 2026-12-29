@@ -166,12 +166,12 @@
                                 </div>
                             </a>
 
-                            <a href="https://lab.tikka-moker.org" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 rounded-xl p-2.5 transition hover:bg-emerald-50/70">
+                            <a href="{{ route('lab.index') }}" class="flex items-start gap-3 rounded-xl p-2.5 transition {{ request()->routeIs('lab.*') ? 'bg-emerald-50' : 'hover:bg-emerald-50/70' }}">
                                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
                                 </span>
                                 <div>
-                                    <p class="text-sm font-bold text-slate-900">PicoSim Lab &nearr;</p>
+                                    <p class="text-sm font-bold text-slate-900">PicoSim Lab</p>
                                     <p class="text-xs text-slate-500">Simulator Raspberry Pi Pico</p>
                                 </div>
                             </a>
@@ -329,13 +329,10 @@
                     Pojok Kuis &amp; Tools AI
                 </a>
                 <a
-                    href="https://lab.tikka-moker.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="{{ route('lab.index') }}"
                     class="flex min-h-[44px] items-center justify-between rounded-xl bg-emerald-50/70 px-4 text-sm font-semibold text-emerald-800"
                 >
                     <span>PicoSim Lab (Simulator Pi Pico)</span>
-                    <span>&nearr;</span>
                 </a>
 
                 <div class="mt-3 grid grid-cols-1 gap-2.5 border-t border-slate-100 pt-3 sm:grid-cols-2">
@@ -440,7 +437,7 @@
                         <li><a href="{{ route('galeri.index') }}" class="text-slate-400 transition hover:text-cyan-300">Galeri Kegiatan</a></li>
                         <li><a href="{{ route('forum.index') }}" class="text-slate-400 transition hover:text-cyan-300">Forum Diskusi</a></li>
                         <li><a href="{{ route('pojok-tools.index') }}" class="text-slate-400 transition hover:text-cyan-300">Pojok Kuis &amp; Tools AI</a></li>
-                        <li><a href="https://lab.tikka-moker.org" target="_blank" rel="noopener noreferrer" class="text-emerald-400 transition hover:text-emerald-300">PicoSim Lab (Pi Pico) &nearr;</a></li>
+                        <li><a href="{{ route('lab.index') }}" class="text-emerald-400 transition hover:text-emerald-300">PicoSim Lab (Pi Pico)</a></li>
                     </ul>
                 </div>
 

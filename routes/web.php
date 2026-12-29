@@ -41,6 +41,7 @@ Route::get('/galeri', [GalleryController::class, 'index'])->name('galeri.index')
 Route::get('/forum', [ForumController::class, 'index'])->name('forum.index');
 Route::get('/forum/{slug}', [ForumController::class, 'show'])->where('slug', '^(?!buat$).*')->name('forum.show');
 Route::get('/pojok-tools', [ToolsController::class, 'index'])->name('pojok-tools.index');
+Route::get('/lab', [ToolsController::class, 'lab'])->name('lab.index');
 Route::get('/verifikasi-kartu/{code}', [MemberCardController::class, 'verify'])->name('verifikasi-kartu');
 Route::get('/manifest.webmanifest', [ManifestController::class, 'show'])->name('manifest');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
