@@ -133,8 +133,12 @@ class PublicController extends Controller
         // Increment view counter once per session for each post
         $sessionKey = 'viewed_post_' . $post->id;
         if (! session()->has($sessionKey)) {
-            $post->increment('views_count');
-            session()->put($sessionKey, true);
+            try {
+                $post->increment('views_count');
+                session()->put($sessionKey, true);
+            } catch (\Throwable) {
+                // Abaikan jika kolom views_count belum dimigrasi di server
+            }
         }
 
         $relatedPosts = Post::with('user')

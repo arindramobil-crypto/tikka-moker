@@ -26,28 +26,36 @@ class HtmlSanitizer
             return '';
         }
 
-        $previous = libxml_use_internal_errors(true);
-        $doc = new DOMDocument('1.0', 'UTF-8');
-        $doc->loadHTML(
-            '<?xml encoding="UTF-8"><div id="__root">' . $html . '</div>',
-            LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
-        );
-        libxml_clear_errors();
-        libxml_use_internal_errors($previous);
-
-        $root = $doc->getElementById('__root');
-        if (! $root) {
-            return e(strip_tags($html));
+        if (! class_exists(DOMDocument::class)) {
+            return strip_tags($html, '<p><br><b><strong><i><em><u><s><h2><h3><ul><ol><li><blockquote><hr>');
         }
 
-        self::sanitizeNode($root);
+        try {
+            $previous = libxml_use_internal_errors(true);
+            $doc = new DOMDocument('1.0', 'UTF-8');
+            $doc->loadHTML(
+                '<!DOCTYPE html><html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></head><body>' . $html . '</body></html>',
+                LIBXML_NOERROR | LIBXML_NOWARNING
+            );
+            libxml_clear_errors();
+            libxml_use_internal_errors($previous);
 
-        $out = '';
-        foreach ($root->childNodes as $child) {
-            $out .= $doc->saveHTML($child);
+            $body = $doc->getElementsByTagName('body')->item(0);
+            if (! $body) {
+                return nl2br(e(strip_tags($html)));
+            }
+
+            self::sanitizeNode($body);
+
+            $out = '';
+            foreach ($body->childNodes as $child) {
+                $out .= $doc->saveHTML($child);
+            }
+
+            return $out;
+        } catch (\Throwable) {
+            return nl2br(e(strip_tags($html)));
         }
-
-        return $out;
     }
 
     private static function sanitizeNode(DOMNode $node): void
