@@ -68,6 +68,7 @@
             </div>
 
             <div
+                class="min-w-0 overflow-hidden"
                 x-data="{
                     showSymbols: false,
                     showHtml: false,
@@ -95,6 +96,29 @@
                     insertSymbol(sym) {
                         this.$refs.editor.focus();
                         document.execCommand('insertText', false, sym);
+                        this.sync();
+                    },
+                    handlePaste(e) {
+                        // Clean pasted HTML from Word/ChatGPT/Gemini so layout & dark mode never break
+                        const html = (e.clipboardData || window.clipboardData).getData('text/html');
+                        if (!html) return;
+                        e.preventDefault();
+                        const doc = new DOMParser().parseFromString(html, 'text/html');
+                        doc.querySelectorAll('script, style, meta, link').forEach(el => el.remove());
+                        doc.querySelectorAll('*').forEach(el => {
+                            el.removeAttribute('style');
+                            el.removeAttribute('class');
+                            el.removeAttribute('width');
+                            el.removeAttribute('height');
+                        });
+                        const allowed = doc.body.innerHTML;
+                        document.execCommand('insertHTML', false, allowed);
+                        this.sync();
+                    },
+                    cleanFormat() {
+                        this.$refs.editor.focus();
+                        const text = this.$refs.editor.innerText || '';
+                        this.$refs.editor.innerHTML = text.replace(/\n/g, '<br>');
                         this.sync();
                     },
                     toggleHtml() {
@@ -141,6 +165,9 @@
                     <button type="button" @click="showSymbols = !showSymbols" :class="showSymbols ? 'bg-teal-600 text-white border-teal-600' : 'bg-white text-teal-700 border-teal-200'" class="min-h-[34px] cursor-pointer rounded-lg border px-2.5 text-xs font-bold hover:opacity-90" title="Sisipkan Simbol / Emoji">
                         ★ Simbol
                     </button>
+                    <button type="button" @click="cleanFormat()" class="min-h-[34px] cursor-pointer rounded-lg border border-rose-200 bg-white px-2.5 text-[11px] font-semibold text-rose-600 hover:bg-rose-50" title="Bersihkan format berlebih hasil copy-paste">
+                        Bersihkan
+                    </button>
                     <button type="button" @click="toggleHtml()" class="ml-auto min-h-[34px] cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-slate-500 hover:bg-slate-100" x-text="showHtml ? 'Mode Visual' : 'HTML'">HTML</button>
                 </div>
 
@@ -156,14 +183,16 @@
                     </template>
                 </div>
 
-                {{-- Area Editor Visual --}}
+                {{-- Area Editor Visual (auto-wrap, no horizontal overflow, tanpa garis merah spellcheck) --}}
                 <div
                     x-ref="editor"
                     x-show="!showHtml"
                     contenteditable="true"
+                    spellcheck="false"
                     @input="sync()"
                     @blur="sync()"
-                    class="post-rich-content min-h-[260px] w-full rounded-b-xl border border-slate-300 bg-white px-4 py-3 text-sm leading-relaxed text-slate-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:outline-none"
+                    @paste="handlePaste($event)"
+                    class="post-rich-content max-h-[420px] min-h-[260px] w-full overflow-x-hidden overflow-y-auto break-words rounded-b-xl border border-slate-300 bg-white px-4 py-3 text-sm leading-relaxed text-slate-900 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:outline-none"
                 ></div>
 
                 {{-- Textarea Sinkronisasi & Mode HTML --}}
