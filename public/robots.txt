@@ -1,8 +1,13 @@
 User-agent: *
 Allow: /
+Allow: /profil-mgmp
+Disallow: /profil$
 Disallow: /panel
 Disallow: /dashboard
 Disallow: /modul-saya
-Disallow: /profil
+Disallow: /kartu-anggota
+Disallow: /sertifikat
+Disallow: /login
+Disallow: /register
 
 Sitemap: https://tikka-moker.org/sitemap.xml

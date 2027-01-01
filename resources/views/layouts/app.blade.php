@@ -8,17 +8,20 @@
 
     <title>@yield('title', 'Beranda') — MGMP Informatika &amp; KKA SMK Kab. Mojokerto</title>
     <meta name="description" content="@yield('meta_description', 'Portal resmi MGMP Informatika & KKA SMK Kabupaten Mojokerto. Wadah kolaborasi, informasi, berita kegiatan, dan bank modul ajar guru SMK.')">
+    <meta name="robots" content="@yield('meta_robots', 'index, follow')">
 
-    {{-- Open Graph / WhatsApp Link Preview --}}
+    {{-- Canonical & Open Graph / WhatsApp Link Preview --}}
     @php
+        $resolvedCanonical = trim($__env->yieldContent('canonical')) ?: url()->current();
         $defaultOgImage = !empty($siteSettings['site_logo'])
             ? asset('storage/' . $siteSettings['site_logo'])
             : asset('favicon.svg');
         $resolvedOgImage = trim($__env->yieldContent('og_image')) ?: $defaultOgImage;
-        $resolvedOgUrl = trim($__env->yieldContent('og_url')) ?: url()->current();
+        $resolvedOgUrl = trim($__env->yieldContent('og_url')) ?: $resolvedCanonical;
         $resolvedOgTitle = trim($__env->yieldContent('og_title')) ?: ($siteSettings['site_name'] ?? 'MGMP Informatika & KKA SMK Kabupaten Mojokerto');
         $resolvedOgDesc = trim($__env->yieldContent('og_description')) ?: ($siteSettings['site_tagline'] ?? 'Wadah kolaborasi, inovasi, informasi resmi, dan bank modul ajar Guru Informatika & KKA SMK Kabupaten Mojokerto.');
     @endphp
+    <link rel="canonical" href="{{ $resolvedCanonical }}">
     <meta property="og:site_name" content="{{ $siteSettings['site_name'] ?? 'MGMP Informatika & KKA SMK Kab. Mojokerto' }}">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:title" content="{{ $resolvedOgTitle }}">
